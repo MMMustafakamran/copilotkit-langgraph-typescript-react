@@ -1,0 +1,211 @@
+/**
+ * smoke: does every page load? Opens each recorder page's demo URL in headless Chromium and
+ * reports what the browser saw. Nothing is typed, clicked or sent: no prompt, no model call.
+ * Used after a build (servers up via start-all.sh), before the first recording run; CI mode=smoke.
+ *
+ * Run from a repo's autorecorder/ folder:
+ *   npx tsx ../.qa/tools/smoke.mts <page-id> [<page-id> ...] [options]
+ *   npx tsx ../.qa/tools/smoke.mts --all                      every page not in SKIP_RECORDING
+ * Options:
+ *   --parallel 3       pages at once (default 3)
+ *   --timeout 180      navigation timeout per page, seconds (default 180: a dev server compiles on first hit)
+ *   --settle 5         seconds to wait after the load event (default 5)
+ * Output: autorecorder/videos/smoke/<page-id>/  page.png, result.json
+ *         {id, url, result: loaded|error|skipped, http, secs, overlay, pageErrors, consoleErrors,
+ *          failedRequests, problems}; videos/smoke/summary.json + summary.md.
+ * Prints one line per page. Always exits 0: it is a report, not a gate.
+ */
+import { createRequire } from 'node:module';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const cwd = process.cwd();
+const imp = (p: string) => import(pathToFileURL(resolve(cwd, p)).href);
+
+const args = process.argv.slice(2);
+const flag = (n: string) => args.includes(`--${n}`);
+const opt = (n: string, d?: string) => {
+  const i = args.indexOf(`--${n}`);
+  return i >= 0 && i + 1 < args.length ? args[i + 1] : d;
+};
+const valued = new Set(['parallel', 'timeout', 'settle']);
+const ids: string[] = [];
+for (let i = 0; i < args.length; i++) {
+  if (args[i].startsWith('--')) { if (valued.has(args[i].slice(2))) i++; continue; }
+  ids.push(args[i]);
+}
+
+const { PAGES, SKIP_RECORDING = {} } = await imp('config/pages.config.ts');
+const { PROJECT } = await imp('config/project.config.ts');
+// Playwright is the recorder's own dependency (autorecorder/node_modules), not this folder's.
+const { chromium } = createRequire(join(cwd, 'package.json'))('playwright');
+const outRoot = join(cwd, 'videos', 'smoke');
+
+const PAR = Math.max(1, Number(opt('parallel', '3')));
+const NAV_MS = Math.max(10, Number(opt('timeout', '180'))) * 1000;
+const SETTLE_MS = Math.max(0, Number(opt('settle', '5'))) * 1000;
+
+const pages = flag('all') ? PAGES.filter((p: any) => !SKIP_RECORDING[p.id]) : PAGES.filter((p: any) => ids.includes(p.id));
+const unknown = ids.filter((i) => !PAGES.some((p: any) => p.id === i));
+if (unknown.length) console.error(`unknown page id(s): ${unknown.join(', ')}`);
+mkdirSync(outRoot, { recursive: true });
+
+/** Origins that belong to the harness: the frontend, the backend(s), anything on localhost. */
+const own = new Set<string>();
+for (const u of [PROJECT.frontendUrl, PROJECT.backendUrl, ...((PROJECT as any).backends ?? [])]) {
+  try { own.add(new URL(u).origin); } catch {}
+}
+const isOwn = (url: string) => {
+  try {
+    const u = new URL(url);
+    return own.has(u.origin) || ['localhost', '127.0.0.1', '0.0.0.0', '[::1]'].includes(u.hostname);
+  } catch { return false; }
+};
+const NOISE = /favicon|analytics|posthog|segment|sentry|__nextjs_original-stack-frame|hot-update|webpack-hmr|_next\/static\/development/i;
+
+/** Reads framework error overlays and crash pages from the DOM (shadow roots included). */
+async function readOverlay(page: any): Promise<string | null> {
+  return page.evaluate(() => {
+    const clip = (s: string) => s.replace(/\s+/g, ' ').trim().slice(0, 300);
+    // Next.js: the dev overlay lives in <nextjs-portal>'s shadow root. The "N Issues" pill is
+    // there on every page; only an open error dialog or build-error text counts.
+    for (const portal of Array.from(document.querySelectorAll('nextjs-portal'))) {
+      const root = (portal as any).shadowRoot as ShadowRoot | null;
+      if (!root) continue;
+      const dialog = root.querySelector('[data-nextjs-dialog], [data-nextjs-dialog-overlay], [data-nextjs-error-overlay]');
+      let text = (dialog as HTMLElement | null)?.innerText || '';
+      if (!text) {
+        // visible text only: the shadow root's <style> blocks hold class names, not messages
+        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        for (let n = w.nextNode(); n; n = w.nextNode()) {
+          const tag = n.parentElement?.tagName;
+          if (tag !== 'STYLE' && tag !== 'SCRIPT') text += ' ' + n.textContent;
+        }
+      }
+      const m = /(Unhandled Runtime Error|Failed to compile|Module not found|Build Error|Runtime Error|Server Error|Recoverable Error)/i.exec(text);
+      if (dialog || m) return `next.js overlay: ${clip(m ? text.slice(Math.max(0, m.index), m.index + 300) : text)}`;
+    }
+    // Vite (Vue, Angular's dev server): <vite-error-overlay>, message in its shadow root.
+    const vite = document.querySelector('vite-error-overlay') as any;
+    if (vite) {
+      const root = vite.shadowRoot as ShadowRoot | null;
+      const msg = (root?.querySelector('.message') as HTMLElement | null)?.innerText || root?.textContent || '';
+      return `vite overlay: ${clip(msg)}`;
+    }
+    // webpack-dev-server overlay (older Angular / Vue CLI).
+    const wds = document.querySelector('#webpack-dev-server-client-overlay, #webpack-dev-server-client-overlay-div') as HTMLIFrameElement | null;
+    if (wds) {
+      let t = '';
+      try { t = (wds as any).contentDocument?.body?.innerText || (wds as HTMLElement).innerText || ''; } catch {}
+      return `webpack overlay: ${clip(t)}`;
+    }
+    const body = document.body?.innerText || '';
+    const crash = /(Application error: a client-side exception has occurred[^\n]*|Internal Server Error|Cannot GET [^\n]*|Unhandled Runtime Error|Failed to compile|Module not found[^\n]*|This page could not be found)/i.exec(body);
+    if (crash) return `on page: ${clip(crash[0])}`;
+    return null;
+  }).catch(() => null);
+}
+
+async function smokeOne(browser: any, p: any): Promise<any> {
+  const dir = join(outRoot, p.id);
+  mkdirSync(dir, { recursive: true });
+  const r: any = { id: p.id, url: p.demoUrl, result: 'loaded', http: null, secs: 0, overlay: null, pageErrors: [], consoleErrors: [], failedRequests: [], problems: [] };
+  if (p.devServer) {
+    r.result = 'skipped';
+    r.problems.push('page boots its own dev server (nothing is listening before its take)');
+    writeFileSync(join(dir, 'result.json'), JSON.stringify(r, null, 1));
+    return r;
+  }
+  const started = Date.now();
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  page.on('dialog', (d: any) => void d.dismiss().catch(() => {}));
+  page.on('pageerror', (e: any) => r.pageErrors.push(String(e?.message ?? e).slice(0, 400)));
+  page.on('console', (m: any) => {
+    if (m.type() === 'error' && !NOISE.test(m.text()) && !r.consoleErrors.includes(m.text().slice(0, 400))) r.consoleErrors.push(m.text().slice(0, 400));
+  });
+  page.on('response', (res: any) => {
+    const u = res.url();
+    if (res.status() >= 400 && isOwn(u) && !NOISE.test(u)) r.failedRequests.push(`${res.status()} ${res.request().method()} ${u.slice(0, 160)}`);
+  });
+  page.on('requestfailed', (req: any) => {
+    const u = req.url();
+    const why = req.failure()?.errorText ?? '';
+    if (isOwn(u) && !NOISE.test(u) && !/ERR_ABORTED/.test(why)) r.failedRequests.push(`FAILED ${req.method()} ${u.slice(0, 160)} ${why}`);
+  });
+  try {
+    const res = await page.goto(p.demoUrl, { waitUntil: 'load', timeout: NAV_MS });
+    r.http = res?.status() ?? null;
+    await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {});
+    await page.waitForTimeout(SETTLE_MS);
+  } catch (e: any) {
+    r.problems.push(`navigation: ${String(e?.message ?? e).split('\n')[0].slice(0, 200)}`);
+  }
+  r.overlay = await readOverlay(page);
+  const bodyText: string = await page.locator('body').innerText({ timeout: 5000 }).catch(() => '');
+  await page.screenshot({ path: join(dir, 'page.png') }).catch(() => {});
+  await ctx.close().catch(() => {});
+  r.secs = Math.round((Date.now() - started) / 100) / 10;
+
+  // Hard problems: the page did not load or shows an error. Soft ones are listed, the page counts as loaded.
+  if (r.http != null && r.http >= 400) r.problems.unshift(`HTTP ${r.http}`);
+  if (r.overlay) r.problems.push(r.overlay);
+  r.problems.push(...r.pageErrors.map((e: string) => `pageerror: ${e}`));
+  const hard = r.problems.length > 0;
+  if (!bodyText.trim() && !hard) r.problems.push('page is blank (no text in body)');
+  r.problems.push(...r.failedRequests.map((f: string) => `request: ${f}`));
+  r.problems.push(...r.consoleErrors.map((c: string) => `console: ${c}`));
+  r.result = hard ? 'error' : 'loaded';
+  writeFileSync(join(dir, 'result.json'), JSON.stringify(r, null, 1));
+  return r;
+}
+
+function writeSummary(results: any[]): void {
+  const at = new Date().toISOString();
+  const counts = results.reduce((a: any, r: any) => ((a[r.result] = (a[r.result] ?? 0) + 1), a), {});
+  writeFileSync(join(outRoot, 'summary.json'), JSON.stringify({ at, frontend: PROJECT.frontendUrl, counts, pages: results }, null, 1));
+  const cell = (s: any) => String(s ?? '').replace(/\|/g, '/').replace(/\s+/g, ' ').slice(0, 180);
+  const md = [
+    `# smoke ${at}`, '',
+    `${results.length} page(s): ${Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(', ') || 'none'}`, '',
+    '| page | result | HTTP | secs | first problem |', '|---|---|---|---|---|',
+    ...results.map((r) => `| ${r.id} | ${r.result} | ${r.http ?? '-'} | ${r.secs} | ${cell(r.problems[0])} |`),
+  ];
+  writeFileSync(join(outRoot, 'summary.md'), md.join('\n') + '\n');
+}
+
+if (!pages.length) {
+  console.error('nothing to smoke');
+  writeSummary([]);
+  process.exit(0);
+}
+
+console.log(`smoke: ${pages.length} page(s), ${PAR} at a time, ${PROJECT.frontendUrl}`);
+const results: any[] = [];
+let browser: any;
+try {
+  browser = await chromium.launch({ headless: true });
+  const queue = [...pages];
+  await Promise.all(Array.from({ length: Math.min(PAR, queue.length) }, async () => {
+    while (queue.length) {
+      const p = queue.shift();
+      let r: any;
+      try { r = await smokeOne(browser, p); } catch (e: any) {
+        r = { id: p.id, url: p.demoUrl, result: 'error', http: null, secs: 0, problems: [`smoke crashed: ${String(e?.message ?? e).slice(0, 200)}`] };
+      }
+      results.push(r);
+      console.log(`${r.result.padEnd(8)} ${String(r.http ?? '-').padStart(4)} ${String(r.secs).padStart(6)}s  ${p.id.padEnd(32)} ${String(r.problems[0] ?? '').replace(/\s+/g, ' ').slice(0, 100)}`);
+    }
+  }));
+} catch (e: any) {
+  console.error(`smoke could not start the browser: ${e?.message ?? e}`);
+  for (const p of pages) if (!results.some((r) => r.id === p.id)) results.push({ id: p.id, url: p.demoUrl, result: 'error', http: null, secs: 0, problems: ['browser did not start'] });
+} finally {
+  await browser?.close().catch(() => {});
+}
+const order = new Map(pages.map((p: any, i: number) => [p.id, i]));
+results.sort((a, b) => (order.get(a.id) as number) - (order.get(b.id) as number));
+writeSummary(results);
+console.log(`output: ${outRoot}`);
+process.exit(0);
