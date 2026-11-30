@@ -115,4 +115,14 @@ export const PAGES_C = [
     ],
     prompt: 'Who are my colleagues?',
   },
+  {
+    // The Subgraphs page's Demo / Code switcher shows the Sub-agents demo; its own snippet is
+    // the `useAgent` state read, which that demo's page already does.
+    id: 'subgraphs', name: 'Subgraphs', videoName: 'Subgraphs',
+    docPath: 'subgraphs', route: 'subagents',
+    ideFile: 'frontend/app/subagents/page.tsx', startLine: 41, endLine: 95,
+    extraTabs: [{ filePath: 'agent/src/showcase/subagents.ts', startLine: 142, endLine: 291 }],
+    prompt: 'Write a short blog post about why cats are great.',
+    timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
+  },
 ];

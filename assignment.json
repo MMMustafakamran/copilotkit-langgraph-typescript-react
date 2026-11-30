@@ -19,13 +19,16 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: not confirmed yet; in CI the Intelligence platform answered 502 (\"Failed to initialize thread\") on both runs."
+   ],
    "links": [
     {
      "clip": "LGT-react-01-Quickstart",
      "loom": null
     }
-   ]
+   ],
+   "probed": false
   },
   {
    "id": "prebuilt-chat",
@@ -91,13 +94,16 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: 1 of 2 CI runs passed; the other hit the Intelligence platform's 502."
+   ],
    "links": [
     {
      "clip": "LGT-react-05-ChatControls",
      "loom": null
     }
-   ]
+   ],
+   "probed": false
   },
   {
    "id": "programmatic-control",
@@ -163,13 +169,16 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: not confirmed yet; runs on the quickstart's Intelligence runtime, which answered 502 in CI."
+   ],
    "links": [
     {
      "clip": "LGT-react-09-Markdown",
      "loom": null
     }
-   ]
+   ],
+   "probed": false
   },
   {
    "id": "headless-ui",
@@ -271,13 +280,16 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: 1 of 2 CI runs replied (flaky)."
+   ],
    "links": [
     {
      "clip": "LGT-react-15-ThreadsDrawer",
      "loom": null
     }
-   ]
+   ],
+   "probed": false
   },
   {
    "id": "headless-threads",
@@ -289,13 +301,16 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: 1 of 2 CI runs replied (flaky)."
+   ],
    "links": [
     {
      "clip": "LGT-react-16-HeadlessThreads",
      "loom": null
     }
-   ]
+   ],
+   "probed": false
   },
   {
    "id": "frontend-tools",
@@ -343,13 +358,16 @@
    "reachable": "in-content",
    "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: 1 of 2 CI runs replied (flaky)."
+   ],
    "links": [
     {
      "clip": "LGT-react-19-AgentConfig",
      "loom": null
     }
-   ]
+   ],
+   "probed": false
   },
   {
    "id": "tool-rendering",
@@ -415,13 +433,16 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: the chart rendered in both CI runs; the probe's reply check misread the chart-only reply."
+   ],
    "links": [
     {
      "clip": "LGT-react-23-ComponentsAsTools",
      "loom": null
     }
-   ]
+   ],
+   "probed": false
   },
   {
    "id": "state-rendering",
@@ -433,13 +454,16 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: 1 of 2 CI runs streamed the document (flaky)."
+   ],
    "links": [
     {
      "clip": "LGT-react-24-StateRendering",
      "loom": null
     }
-   ]
+   ],
+   "probed": false
   },
   {
    "id": "components",
@@ -449,15 +473,15 @@
    "child": true,
    "docPath": "generative-ui/components",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [],
-   "links": [
-    {
-     "clip": "LGT-react-25-Components",
-     "loom": null
-    }
-   ]
+   "status": "❌",
+   "findings": [
+    1
+   ],
+   "notes": [
+    "Issue: the page never says what a LangGraph TypeScript agent needs; the quickstart agent binds no tools, so nothing renders."
+   ],
+   "links": [],
+   "probed": false
   },
   {
    "id": "components-surfaces",
@@ -487,13 +511,16 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: 1 of 2 CI runs replied (flaky)."
+   ],
    "links": [
     {
      "clip": "LGT-react-27-ComponentsCatalogs",
      "loom": null
     }
-   ]
+   ],
+   "probed": false
   },
   {
    "id": "components-standard-catalog",
@@ -521,15 +548,15 @@
    "child": true,
    "docPath": "generative-ui/components/state-and-actions",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [],
-   "links": [
-    {
-     "clip": "LGT-react-29-ComponentsStateActions",
-     "loom": null
-    }
-   ]
+   "status": "❌",
+   "findings": [
+    25
+   ],
+   "notes": [
+    "Issue: no LangGraph TS agent is given; on a stand-in agent no product card renders, empty reply."
+   ],
+   "links": [],
+   "probed": false
   },
   {
    "id": "components-theming",
@@ -593,15 +620,15 @@
    "child": true,
    "docPath": "generative-ui/components/from-a2ui",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [],
-   "links": [
-    {
-     "clip": "LGT-react-33-ComponentsFromA2UI",
-     "loom": null
-    }
-   ]
+   "status": "❌",
+   "findings": [
+    24
+   ],
+   "notes": [
+    "Issue: no LangGraph TS agent is given; on a stand-in agent the Airport / Arrow card never renders."
+   ],
+   "links": [],
+   "probed": false
   },
   {
    "id": "a2ui",
@@ -611,15 +638,15 @@
    "child": true,
    "docPath": "generative-ui/a2ui",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [],
-   "links": [
-    {
-     "clip": "LGT-react-34-A2UI",
-     "loom": null
-    }
-   ]
+   "status": "❌",
+   "findings": [
+    22
+   ],
+   "notes": [
+    "Issue: the dashboard never renders: \"A2UI render error: Cannot read properties of undefined (reading 'map')\"."
+   ],
+   "links": [],
+   "probed": false
   },
   {
    "id": "a2ui-dynamic",
@@ -629,15 +656,15 @@
    "child": true,
    "docPath": "generative-ui/a2ui/dynamic-schema",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [],
-   "links": [
-    {
-     "clip": "LGT-react-35-A2UIDynamicSchema",
-     "loom": null
-    }
-   ]
+   "status": "❌",
+   "findings": [
+    23
+   ],
+   "notes": [
+    "Issue: the dashboard never renders: \"A2UI render error: Cannot read properties of undefined (reading 'map')\"."
+   ],
+   "links": [],
+   "probed": false
   },
   {
    "id": "a2ui-fixed",
@@ -773,15 +800,15 @@
    "child": true,
    "docPath": "shared-state/rendering-in-app",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [],
-   "links": [
-    {
-     "clip": "LGT-react-43-RenderAgentState",
-     "loom": null
-    }
-   ]
+   "status": "❌",
+   "findings": [
+    2
+   ],
+   "notes": [
+    "Issue: useAgent() asks for a \"default\" agent nobody registers, and no TS agent can add the task."
+   ],
+   "links": [],
+   "probed": false
   },
   {
    "id": "state-streaming",
@@ -964,6 +991,27 @@
    ]
   },
   {
+   "id": "subgraphs",
+   "label": "Subgraphs",
+   "kind": "guide",
+   "group": "Agent capabilities > LangGraph (TypeScript)",
+   "child": true,
+   "docPath": "subgraphs",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Note: the page's demo is the Sub-agents demo; its own code is a short useAgent snippet."
+   ],
+   "links": [
+    {
+     "clip": "LGT-react-54-Subgraphs",
+     "loom": null
+    }
+   ],
+   "probed": false
+  },
+  {
    "id": "agent-app-context",
    "docPath": "agent-app-context",
    "status": "–",
@@ -975,35 +1023,27 @@
    "group": "Agent capabilities > LangGraph (TypeScript)",
    "child": true,
    "reachable": "sidebar",
-   "findings": []
+   "findings": [],
+   "links": [],
+   "probed": false
   },
   {
    "id": "configurable",
    "docPath": "configurable",
-   "status": "N/A",
+   "status": "❌",
    "notes": [
-    "Note: channel guidance plus a short graph.invoke fragment; nothing on the page to run."
+    "Issue: no frontend code and only a 4-line graph.invoke fragment; nothing a reader can run end to end."
+   ],
+   "findings": [
+    26
    ],
    "label": "Configurable",
    "kind": "guide",
    "group": "Agent capabilities > LangGraph (TypeScript)",
    "child": true,
    "reachable": "sidebar",
-   "findings": []
-  },
-  {
-   "id": "subgraphs",
-   "docPath": "subgraphs",
-   "status": "N/A",
-   "notes": [
-    "Note: no runnable subgraph code on the page; the Code tab is the Sub-agents demo."
-   ],
-   "label": "Subgraphs",
-   "kind": "guide",
-   "group": "Agent capabilities > LangGraph (TypeScript)",
-   "child": true,
-   "reachable": "sidebar",
-   "findings": []
+   "links": [],
+   "probed": false
   },
   {
    "id": "guardrails",
@@ -1017,7 +1057,9 @@
    "group": "Agent capabilities > LangGraph (TypeScript)",
    "child": true,
    "reachable": "sidebar",
-   "findings": []
+   "findings": [],
+   "links": [],
+   "probed": false
   },
   {
    "id": "inspector",
@@ -1030,7 +1072,9 @@
    "group": "Backend > Debugging",
    "child": true,
    "reachable": "sidebar",
-   "findings": []
+   "findings": [],
+   "links": [],
+   "probed": false
   }
  ]
 }

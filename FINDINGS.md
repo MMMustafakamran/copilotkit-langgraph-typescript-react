@@ -6,7 +6,50 @@ Stack: `@copilotkit/react-core` 1.90.0, `@copilotkit/runtime` 1.90.0, `@ag-ui/cl
 
 ## Dev blockers
 
-(None confirmed yet: blockers are written from the CI probe.)
+Probe evidence: CI probe run 46434509692 (2026-11-30), two runs per failing page. Entries marked *unconfirmed* still need a second probe day.
+
+### [Components and surfaces](https://docs.copilotkit.ai/langgraph-typescript/generative-ui/components)
+
+**#1** Following "step 3 only" on the LangGraph TypeScript quickstart, no component ever renders (*unconfirmed*, 2/2 CI runs).
+- **Doc:** "Already have CopilotKit running? Do step 3 only. Your runtime needs no change … Your agent must pass the run's tools and context to its model, as in step 2. For a LangGraph Python agent, add `CopilotKitMiddleware`." Step 2 is a TanStack built-in agent; nothing says what a LangGraph TypeScript agent needs.
+- **Result (2/2 CI runs):** the agent answers in plain text (a markdown table); no generative-UI surface appears. The quickstart graph (`agent/src/agent.ts`) calls the model with no tools and no context, so `render_ui` is never offered.
+- **Confirmed by harness:** the sub-pages run on an `ADDED:` stand-in agent (`agent/src/showcase/components-agent.ts`, `createAgent` + `copilotkitMiddleware`).
+
+### [Render agent state in your app](https://docs.copilotkit.ai/langgraph-typescript/shared-state/rendering-in-app)
+
+**#2** The page as written crashes, and its "Try it" step can't be done with any agent the docs give for TypeScript (*unconfirmed*, 2/2 CI runs).
+- **Doc:** `const { agent, isReady } = useAgent();` with "No agentId means the "default" agent", and "Ask the agent to add a task called "Write the launch post". A new item appears in the canvas list." The agent state is to be defined "in the shared-state setup for that framework", which shows no agent with `title` / `items`.
+- **Error:** `useAgent: Agent 'default' not found after runtime sync (runtimeUrl=/api/copilotkit). Known agents: [sample_agent, …]`. On the harness copy (`agent="sample_agent"`) the agent replies "I can't add tasks directly here" and no item appears.
+
+### [A2UI](https://docs.copilotkit.ai/langgraph-typescript/generative-ui/a2ui)
+
+**#22** The dashboard never renders (*unconfirmed*, 2/2 CI runs).
+- **Doc:** "The middleware finds tool results that contain A2UI operations. It renders them as surfaces in the chat." Run on the Dynamic Schema demo (the page has no demo of its own).
+- **Error:** `A2UI render error: Cannot read properties of undefined (reading 'map')` / `Unable to display this surface: Cannot read properties of undefined (reading 'map')`, while the agent says the dashboard is ready.
+
+### [Dynamic Schema A2UI](https://docs.copilotkit.ai/langgraph-typescript/generative-ui/a2ui/dynamic-schema)
+
+**#23** Following the Code tab's LangGraph TS agent (`a2ui-dynamic.ts`, `generate_a2ui`), the surface never renders (*unconfirmed*, 2/2 CI runs).
+- **Doc:** "The A2UI middleware intercepts the stream and renders cards progressively as data items arrive."
+- **Error:** `A2UI render error: Cannot read properties of undefined (reading 'map')` / `Unable to display this surface: …`.
+
+### [Adopt from A2UI](https://docs.copilotkit.ai/langgraph-typescript/generative-ui/components/from-a2ui)
+
+**#24** No LangGraph TypeScript agent is given, and on a stand-in agent the `Airport` / `Arrow` card never renders (*unconfirmed*, 2/2 CI runs).
+- **Doc:** "Your agent integration must also emit native 1.0 `a2ui_operations` through the `a2ui-surface` activity." The page never shows such an agent for LangGraph TypeScript.
+- **Result:** empty assistant reply, no surface.
+
+### [State and actions](https://docs.copilotkit.ai/langgraph-typescript/generative-ui/components/state-and-actions)
+
+**#25** No LangGraph TypeScript agent is given, and on a stand-in agent no product card renders (*unconfirmed*, 2/2 CI runs).
+- **Doc:** "You want a product card that the agent rendered to act like the rest of your app. It must show how many of the product are in the cart, add to the cart when the user clicks …"
+- **Result:** empty assistant reply, no card, cart never fills.
+
+### [Configurable](https://docs.copilotkit.ai/langgraph-typescript/configurable)
+
+**#26** The page gives no frontend code and no runnable TypeScript graph (*unconfirmed*: not probed).
+- **Doc:** the TypeScript tab is only `const result = await graph.invoke(input, { context: { tenantId: verifiedTenantId }, recursionLimit: 50 });` plus "Read the validated context through the node's LangGraph runtime. See LangGraph's runtime configuration guide …".
+- **Result:** a reader has nothing to wire end to end: no context schema, node or frontend that sets the values.
 
 ## Minor notes
 
@@ -27,6 +70,7 @@ Stack: `@copilotkit/react-core` 1.90.0, `@copilotkit/runtime` 1.90.0, `@ag-ui/cl
 - **#17** WebMCP: `searchOrders` is never defined.
 - **#18** MCP Apps: `https://mcp.excalidraw.com` answers 308 (redirect to `/mcp`).
 - **#19** Many Code tabs import helper files they never show (`suggestions.ts`, `chat.tsx`, `slot-marker`, `background.tsx`, `demo-layout.tsx`, `./openai-headers`); each is added in the harness (`ADDED:`).
+- **#27** Guardrails & DLP: every code block is Python (`agent.py`, `guardrails.py`) on the LangGraph TypeScript page.
 - **#20** `CopilotKitProvider` reads `Date.now()` during render; with `cacheComponents` on, Next.js dev shows an "N Issues" badge on every page (badge hidden in the harness).
 
 ## Build-only
