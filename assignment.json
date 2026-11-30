@@ -3,324 +3,1034 @@
  "ui": "react",
  "repo": "copilotkit-langgraph-typescript-react",
  "docBase": "https://docs.copilotkit.ai/langgraph-typescript/",
+ "versions": {},
+ "testedContext": {
+  "os": "Microsoft Windows 11 Pro",
+  "packageManager": "npm 11 (Node 26.7.0)"
+ },
  "pages": [
   {
    "id": "quickstart",
+   "label": "Quickstart",
+   "kind": "quickstart",
+   "group": null,
+   "child": false,
    "docPath": "quickstart",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-01-Quickstart",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "prebuilt-components-chat",
+   "id": "prebuilt-chat",
+   "label": "CopilotChat",
+   "kind": "guide",
+   "group": "Basics > Chat > Prebuilt Components",
+   "child": true,
    "docPath": "prebuilt-components/chat",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-02-PrebuiltChat",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "prebuilt-components-sidebar",
+   "id": "prebuilt-sidebar",
+   "label": "CopilotSidebar",
+   "kind": "guide",
+   "group": "Basics > Chat > Prebuilt Components",
+   "child": true,
    "docPath": "prebuilt-components/sidebar",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-03-PrebuiltSidebar",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "prebuilt-components-popup",
+   "id": "prebuilt-popup",
+   "label": "CopilotPopup",
+   "kind": "guide",
+   "group": "Basics > Chat > Prebuilt Components",
+   "child": true,
    "docPath": "prebuilt-components/popup",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-04-PrebuiltPopup",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "prebuilt-components-chat-controls",
+   "id": "chat-controls",
+   "label": "Open, close, and feedback",
+   "kind": "guide",
+   "group": "Basics > Chat > Prebuilt Components",
+   "child": true,
    "docPath": "prebuilt-components/chat-controls",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-05-ChatControls",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "prebuilt-components-copilot-threads-drawer",
-   "docPath": "prebuilt-components/copilot-threads-drawer",
-   "reachable": "sidebar",
-   "status": "✅"
+   "id": "programmatic-control",
+   "label": "programmatic-control",
+   "kind": "guide",
+   "group": null,
+   "child": false,
+   "docPath": "programmatic-control",
+   "reachable": "in-content",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-06-ProgrammaticControl",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "headless-threads",
-   "docPath": "headless-threads",
-   "reachable": "sidebar",
-   "status": "✅"
-  },
-  {
-   "id": "custom-look-and-feel-css",
+   "id": "css",
+   "label": "CSS Customization",
+   "kind": "guide",
+   "group": "Basics > Chat > Custom Look and Feel",
+   "child": true,
    "docPath": "custom-look-and-feel/css",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-07-CSS",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "custom-look-and-feel-markdown",
-   "docPath": "custom-look-and-feel/markdown",
-   "reachable": "sidebar",
-   "status": "✅"
-  },
-  {
-   "id": "custom-look-and-feel-slots",
+   "id": "slots",
+   "label": "Slots (Subcomponents)",
+   "kind": "guide",
+   "group": "Basics > Chat > Custom Look and Feel",
+   "child": true,
    "docPath": "custom-look-and-feel/slots",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-08-Slots",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "custom-look-and-feel-headless-ui",
+   "id": "markdown",
+   "label": "Markdown Rendering",
+   "kind": "guide",
+   "group": "Basics > Chat > Custom Look and Feel",
+   "child": true,
+   "docPath": "custom-look-and-feel/markdown",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-09-Markdown",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "headless-ui",
+   "label": "Headless UI",
+   "kind": "guide",
+   "group": "Basics > Chat > Custom Look and Feel",
+   "child": true,
    "docPath": "custom-look-and-feel/headless-ui",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-10-HeadlessUI",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "generative-ui-reasoning",
-   "docPath": "generative-ui/reasoning",
-   "reachable": "sidebar",
-   "status": "❌"
-  },
-  {
-   "id": "custom-look-and-feel-reasoning-messages",
+   "id": "reasoning-messages",
+   "label": "Reasoning Messages",
+   "kind": "guide",
+   "group": "Basics > Chat > Custom Look and Feel",
+   "child": true,
    "docPath": "custom-look-and-feel/reasoning-messages",
    "reachable": "sidebar",
-   "status": "⚠️"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-11-ReasoningMessages",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "multimodal-attachments",
+   "id": "reasoning",
+   "label": "Reasoning",
+   "kind": "guide",
+   "group": "Basics > Chat",
+   "child": true,
+   "docPath": "generative-ui/reasoning",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-12-Reasoning",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "multimodal",
+   "label": "Multimodal Attachments",
+   "kind": "guide",
+   "group": "Basics > Chat",
+   "child": true,
    "docPath": "multimodal-attachments",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-13-Multimodal",
+     "loom": null
+    }
+   ]
   },
   {
    "id": "voice",
+   "label": "Voice",
+   "kind": "guide",
+   "group": "Basics > Chat",
+   "child": true,
    "docPath": "voice",
    "reachable": "sidebar",
-   "status": "❌"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-14-Voice",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "prebuilt-components-copilot-threads-drawer",
+   "label": "Threads Drawer",
+   "kind": "guide",
+   "group": "Basics > Threads",
+   "child": true,
+   "docPath": "prebuilt-components/copilot-threads-drawer",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-15-ThreadsDrawer",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "headless-threads",
+   "label": "Headless Threads",
+   "kind": "guide",
+   "group": "Basics > Threads",
+   "child": true,
+   "docPath": "headless-threads",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-16-HeadlessThreads",
+     "loom": null
+    }
+   ]
   },
   {
    "id": "frontend-tools",
+   "label": "Frontend-tools",
+   "kind": "guide",
+   "group": "Basics",
+   "child": false,
    "docPath": "frontend-tools",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-17-FrontendTools",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "generative-ui-tool-based",
-   "docPath": "generative-ui/tool-based",
+   "id": "frontend-tools-no-model",
+   "label": "Frontend-tools",
+   "kind": "guide",
+   "group": "Basics",
+   "child": false,
+   "docPath": "frontend-tools",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-18-FrontendToolsNoModel",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "generative-ui-tool-rendering",
+   "id": "agent-config",
+   "label": "agent-config",
+   "kind": "guide",
+   "group": null,
+   "child": false,
+   "docPath": "agent-config",
+   "reachable": "in-content",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-19-AgentConfig",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "tool-rendering",
+   "label": "Tool Call Rendering",
+   "kind": "guide",
+   "group": "Generative UI > Controlled",
+   "child": true,
    "docPath": "generative-ui/tool-rendering",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-20-ToolRendering",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "generative-ui-state-rendering",
+   "id": "tool-rendering-default",
+   "label": "Tool Call Rendering",
+   "kind": "guide",
+   "group": "Generative UI > Controlled",
+   "child": true,
+   "docPath": "generative-ui/tool-rendering",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-21-ToolRenderingDefault",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "tool-rendering-custom",
+   "label": "Tool Call Rendering",
+   "kind": "guide",
+   "group": "Generative UI > Controlled",
+   "child": true,
+   "docPath": "generative-ui/tool-rendering",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-22-ToolRenderingCustom",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "tool-based",
+   "label": "Components as Tools",
+   "kind": "guide",
+   "group": "Generative UI > Controlled",
+   "child": true,
+   "docPath": "generative-ui/tool-based",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-23-ComponentsAsTools",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "state-rendering",
+   "label": "State Rendering",
+   "kind": "guide",
+   "group": "Generative UI > Controlled",
+   "child": true,
    "docPath": "generative-ui/state-rendering",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-24-StateRendering",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "generative-ui-components",
+   "id": "components",
+   "label": "Components and surfaces",
+   "kind": "guide",
+   "group": "Generative UI > Declarative",
+   "child": true,
    "docPath": "generative-ui/components",
    "reachable": "sidebar",
-   "status": "❌"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-25-Components",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "generative-ui-components-surfaces",
+   "id": "components-surfaces",
+   "label": "Surfaces",
+   "kind": "guide",
+   "group": "Generative UI > Declarative > Components and surfaces",
+   "child": true,
    "docPath": "generative-ui/components/surfaces",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-26-ComponentsSurfaces",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "generative-ui-components-catalogs",
+   "id": "components-catalogs",
+   "label": "Catalogs",
+   "kind": "guide",
+   "group": "Generative UI > Declarative > Components and surfaces",
+   "child": true,
    "docPath": "generative-ui/components/catalogs",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-27-ComponentsCatalogs",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "generative-ui-components-standard-catalog",
+   "id": "components-standard-catalog",
+   "label": "Standard catalog",
+   "kind": "guide",
+   "group": "Generative UI > Declarative > Components and surfaces",
+   "child": true,
    "docPath": "generative-ui/components/standard-catalog",
    "reachable": "sidebar",
-   "status": "⚠️"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-28-ComponentsStandardCatalog",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "generative-ui-components-state-and-actions",
+   "id": "components-state-actions",
+   "label": "State and actions",
+   "kind": "guide",
+   "group": "Generative UI > Declarative > Components and surfaces",
+   "child": true,
    "docPath": "generative-ui/components/state-and-actions",
    "reachable": "sidebar",
-   "status": "❌"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-29-ComponentsStateActions",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "generative-ui-components-theming",
+   "id": "components-theming",
+   "label": "Theming",
+   "kind": "guide",
+   "group": "Generative UI > Declarative > Components and surfaces",
+   "child": true,
    "docPath": "generative-ui/components/theming",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-30-ComponentsTheming",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "generative-ui-components-transports",
+   "id": "components-transports",
+   "label": "Transports",
+   "kind": "guide",
+   "group": "Generative UI > Declarative > Components and surfaces",
+   "child": true,
    "docPath": "generative-ui/components/transports",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-31-ComponentsTransports",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "generative-ui-components-markdown-mode",
+   "id": "components-markdown-mode",
+   "label": "Markdown mode",
+   "kind": "guide",
+   "group": "Generative UI > Declarative > Components and surfaces",
+   "child": true,
    "docPath": "generative-ui/components/markdown-mode",
    "reachable": "sidebar",
-   "status": "❌"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-32-ComponentsMarkdownMode",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "generative-ui-components-from-a2ui",
+   "id": "components-from-a2ui",
+   "label": "Adopt from A2UI",
+   "kind": "guide",
+   "group": "Generative UI > Declarative > Components and surfaces",
+   "child": true,
    "docPath": "generative-ui/components/from-a2ui",
    "reachable": "sidebar",
-   "status": "❌"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-33-ComponentsFromA2UI",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "generative-ui-a2ui",
+   "id": "a2ui",
+   "label": "A2UI",
+   "kind": "guide",
+   "group": "Generative UI > Declarative",
+   "child": true,
    "docPath": "generative-ui/a2ui",
    "reachable": "sidebar",
-   "status": "⚠️"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-34-A2UI",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "generative-ui-a2ui-dynamic-schema",
+   "id": "a2ui-dynamic",
+   "label": "Dynamic Schema A2UI",
+   "kind": "guide",
+   "group": "Generative UI > Declarative > A2UI",
+   "child": true,
    "docPath": "generative-ui/a2ui/dynamic-schema",
    "reachable": "sidebar",
-   "status": "❌"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-35-A2UIDynamicSchema",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "generative-ui-a2ui-fixed-schema",
+   "id": "a2ui-fixed",
+   "label": "Fixed Schema A2UI",
+   "kind": "guide",
+   "group": "Generative UI > Declarative > A2UI",
+   "child": true,
    "docPath": "generative-ui/a2ui/fixed-schema",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-36-A2UIFixedSchema",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "generative-ui-json-render",
+   "id": "json-render",
+   "label": "JSON Render",
+   "kind": "guide",
+   "group": "Generative UI > Declarative",
+   "child": true,
    "docPath": "generative-ui/json-render",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-37-JsonRender",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "generative-ui-hashbrown",
+   "id": "hashbrown",
+   "label": "Hashbrown",
+   "kind": "guide",
+   "group": "Generative UI > Declarative",
+   "child": true,
    "docPath": "generative-ui/hashbrown",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-38-Hashbrown",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "generative-ui-open-generative-ui",
-   "docPath": "generative-ui/open-generative-ui",
-   "reachable": "sidebar",
-   "status": "✅"
-  },
-  {
-   "id": "generative-ui-mcp-apps",
+   "id": "mcp-apps",
+   "label": "MCP Apps",
+   "kind": "guide",
+   "group": "Generative UI > Open-ended",
+   "child": true,
    "docPath": "generative-ui/mcp-apps",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-39-McpApps",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "open-generative-ui",
+   "label": "Open Generative UI",
+   "kind": "guide",
+   "group": "Generative UI > Open-ended",
+   "child": true,
+   "docPath": "generative-ui/open-generative-ui",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-40-OpenGenerativeUI",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "open-generative-ui-advanced",
+   "label": "Open Generative UI",
+   "kind": "guide",
+   "group": "Generative UI > Open-ended",
+   "child": true,
+   "docPath": "generative-ui/open-generative-ui",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-41-OpenGenerativeUIAdvanced",
+     "loom": null
+    }
+   ]
   },
   {
    "id": "shared-state",
+   "label": "Shared State",
+   "kind": "guide",
+   "group": "Interactivity > Shared state",
+   "child": true,
    "docPath": "shared-state",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-42-SharedState",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "shared-state-rendering-in-app",
+   "id": "rendering-in-app",
+   "label": "Render agent state in your app",
+   "kind": "guide",
+   "group": "Interactivity > Shared state",
+   "child": true,
    "docPath": "shared-state/rendering-in-app",
    "reachable": "sidebar",
-   "status": "❌"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-43-RenderAgentState",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "shared-state-streaming",
+   "id": "state-streaming",
+   "label": "State Streaming",
+   "kind": "guide",
+   "group": "Interactivity > Shared state",
+   "child": true,
    "docPath": "shared-state/streaming",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-44-StateStreaming",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "shared-state-agent-readonly",
+   "id": "agent-readonly",
+   "label": "Agent Read-Only Context",
+   "kind": "guide",
+   "group": "Interactivity > Shared state",
+   "child": true,
    "docPath": "shared-state/agent-readonly",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-45-AgentReadOnly",
+     "loom": null
+    }
+   ]
   },
   {
    "id": "human-in-the-loop",
+   "label": "HITL Overview",
+   "kind": "guide",
+   "group": "Interactivity > Human-in-the-loop",
+   "child": true,
    "docPath": "human-in-the-loop",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-46-HumanInTheLoop",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "human-in-the-loop-useinterrupt",
+   "id": "use-interrupt",
+   "label": "Pausing the Agent for Input",
+   "kind": "guide",
+   "group": "Interactivity > Human-in-the-loop",
+   "child": true,
    "docPath": "human-in-the-loop/useInterrupt",
    "reachable": "sidebar",
-   "status": "N/A"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-47-UseInterrupt",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "human-in-the-loop-headless",
+   "id": "headless-interrupts",
+   "label": "Headless Interrupts",
+   "kind": "guide",
+   "group": "Interactivity > Human-in-the-loop",
+   "child": true,
    "docPath": "human-in-the-loop/headless",
    "reachable": "sidebar",
-   "status": "N/A"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-48-HeadlessInterrupts",
+     "loom": null
+    }
+   ]
   },
   {
-   "id": "human-in-the-loop-governed-actions",
+   "id": "governed-actions",
+   "label": "Governed Action Approval UI",
+   "kind": "guide",
+   "group": "Interactivity > Human-in-the-loop",
+   "child": true,
    "docPath": "human-in-the-loop/governed-actions",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-49-GovernedActions",
+     "loom": null
+    }
+   ]
   },
   {
    "id": "webmcp",
+   "label": "WebMCP",
+   "kind": "guide",
+   "group": "Interactivity",
+   "child": false,
    "docPath": "webmcp",
    "reachable": "sidebar",
-   "status": "✅"
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-50-WebMCP",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "subagents",
+   "label": "Sub-agents",
+   "kind": "guide",
+   "group": "Agent capabilities",
+   "child": false,
+   "docPath": "multi-agent/subagents",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-51-SubAgents",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "agent-app-context-impl-graph",
+   "label": "Readables",
+   "kind": "guide",
+   "group": "Agent capabilities > LangGraph (TypeScript)",
+   "child": true,
+   "docPath": "agent-app-context?impl=graph",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-52-ReadablesCustomGraph",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "agent-app-context-impl-prebuilt",
+   "label": "Readables",
+   "kind": "guide",
+   "group": "Agent capabilities > LangGraph (TypeScript)",
+   "child": true,
+   "docPath": "agent-app-context?impl=prebuilt",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": [
+    {
+     "clip": "LGT-react-53-ReadablesPrebuilt",
+     "loom": null
+    }
+   ]
   },
   {
    "id": "agent-app-context",
    "docPath": "agent-app-context",
+   "status": "–",
+   "notes": [
+    "Parent row: the page's two variants are the rows below."
+   ],
+   "label": "Readables",
+   "kind": "guide",
+   "group": "Agent capabilities > LangGraph (TypeScript)",
+   "child": true,
    "reachable": "sidebar",
-   "status": "–"
-  },
-  {
-   "id": "agent-app-context-impl-graph",
-   "docPath": "agent-app-context?impl=graph",
-   "reachable": "sidebar",
-   "status": "✅"
-  },
-  {
-   "id": "agent-app-context-impl-prebuilt",
-   "docPath": "agent-app-context?impl=prebuilt",
-   "reachable": "sidebar",
-   "status": "✅"
-  },
-  {
-   "id": "agent-config",
-   "docPath": "agent-config",
-   "reachable": "in-content",
-   "status": "✅"
+   "findings": []
   },
   {
    "id": "configurable",
    "docPath": "configurable",
+   "status": "N/A",
+   "notes": [
+    "Note: channel guidance plus a short graph.invoke fragment; nothing on the page to run."
+   ],
+   "label": "Configurable",
+   "kind": "guide",
+   "group": "Agent capabilities > LangGraph (TypeScript)",
+   "child": true,
    "reachable": "sidebar",
-   "status": "❌"
+   "findings": []
   },
   {
    "id": "subgraphs",
    "docPath": "subgraphs",
+   "status": "N/A",
+   "notes": [
+    "Note: no runnable subgraph code on the page; the Code tab is the Sub-agents demo."
+   ],
+   "label": "Subgraphs",
+   "kind": "guide",
+   "group": "Agent capabilities > LangGraph (TypeScript)",
+   "child": true,
    "reachable": "sidebar",
-   "status": "N/A"
+   "findings": []
   },
   {
    "id": "guardrails",
    "docPath": "guardrails",
+   "status": "python-only",
+   "notes": [
+    "The code is written only in Python."
+   ],
+   "label": "Guardrails & DLP",
+   "kind": "guide",
+   "group": "Agent capabilities > LangGraph (TypeScript)",
+   "child": true,
    "reachable": "sidebar",
-   "status": "python-only"
-  },
-  {
-   "id": "multi-agent-subagents",
-   "docPath": "multi-agent/subagents",
-   "reachable": "sidebar",
-   "status": "✅"
+   "findings": []
   },
   {
    "id": "inspector",
    "docPath": "inspector",
+   "status": "N/A",
+   "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)",
+   "notes": [],
+   "label": "Inspector",
+   "kind": "guide",
+   "group": "Backend > Debugging",
+   "child": true,
    "reachable": "sidebar",
-   "status": "✅"
+   "findings": []
   }
  ]
 }

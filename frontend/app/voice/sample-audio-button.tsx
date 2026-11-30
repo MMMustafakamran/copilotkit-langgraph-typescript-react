@@ -1,3 +1,29 @@
+"use client";
+
+/**
+ * Sample-audio button for the voice demo.
+ *
+ * Pure test/demo affordance: clicking the button synchronously injects a
+ * canned phrase into the chat composer via `onTranscribed(sampleText)`.
+ * No microphone permission, no audio fetch, no `/transcribe` round trip
+ * — those concerns belong to the mic button rendered by `<CopilotChat />`.
+ * Keeping this affordance deterministic means the d5-voice probe and the
+ * Playwright e2e never depend on the runtime's transcription endpoint
+ * being healthy or on any specific aimock fixture surviving across
+ * environments.
+ */
+export interface SampleAudioButtonProps {
+  /** Called with the canned sample text when the button is clicked. */
+  onTranscribed: (text: string) => void;
+  /**
+   * Phrase injected into the composer when the button is clicked. Used as
+   * the tooltip so users can preview what the sample says without taking
+   * up visual space on the page.
+   */
+  sampleText: string;
+}
+
+// @region[sample-audio-button]
 export function SampleAudioButton({
   onTranscribed,
   sampleText,
@@ -15,3 +41,4 @@ export function SampleAudioButton({
     </button>
   );
 }
+// @endregion[sample-audio-button]

@@ -1,3 +1,4 @@
+// ADDED: imported by chat/chat.tsx; not on the Headless UI page's Code tab. Showcase file, unchanged.
 // Auto-scroll-to-bottom for the hand-rolled headless chat.
 //
 // `listRef` goes on the inner content node; the hook walks up to the

@@ -1,12 +1,14 @@
 "use client";
-// Doc: CartState + CartActions verbatim. HARNESS: Cart type/state (never defined on the page), provider, chat.
+// Doc: CartState + CartActions verbatim. ADDED: Cart type/state (never defined on the page), provider, and a
+// chat on components-agent (passes the run's tools and context to its model).
+// CHANGED: runtimeUrl "/api/copilotkit-components", the Components pages' runtime (doc: "/api/copilotkit").
 import { useState } from "react";
 import { CopilotKitProvider, CopilotChat } from "@copilotkit/react-core/v2";
 import "@copilotkit/react-core/v2/styles.css";
 import { useGenerativeUIState, useGenerativeUIFunction } from "@copilotkit/react-core/v2/generative-ui";
 import { shopUI } from "./catalog";
 
-type Cart = { items: { productId: string; quantity: number }[]; addItem: (id: string, q: number) => void }; // HARNESS
+type Cart = { items: { productId: string; quantity: number }[]; addItem: (id: string, q: number) => void }; // ADDED:
 
 function CartState({ cart }: { cart: Cart }) {
   useGenerativeUIState(shopUI, "cart", { items: cart.items });
@@ -22,7 +24,7 @@ function CartActions({ cart }: { cart: Cart }) {
 }
 
 export default function Page() {
-  // HARNESS: a tiny cart
+  // ADDED: a tiny cart
   const [items, setItems] = useState<Cart["items"]>([]);
   const cart: Cart = {
     items,
@@ -33,12 +35,12 @@ export default function Page() {
       }),
   };
   return (
-    <CopilotKitProvider runtimeUrl="/api/copilotkit" generativeUI={{ ui: shopUI }}>
+    <CopilotKitProvider runtimeUrl="/api/copilotkit-components" generativeUI={{ ui: shopUI }}>
       <CartState cart={cart} />
       <CartActions cart={cart} />
       <div className="flex h-screen">
         <div className="w-56 border-r p-4 text-sm"><b>Cart</b>{items.map((i) => <div key={i.productId}>{i.productId} x {i.quantity}</div>)}</div>
-        <div className="flex-1"><CopilotChat agentId="openai_agent" /></div>
+        <div className="flex-1"><CopilotChat agentId="components-agent" /></div>
       </div>
     </CopilotKitProvider>
   );

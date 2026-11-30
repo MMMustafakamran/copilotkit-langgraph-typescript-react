@@ -1,5 +1,4 @@
-// Doc: https://docs.copilotkit.ai/langgraph-python/voice (Custom transcription backends), verbatim.
-// src/lib/transcription-service.ts
+// @region[transcription-service-guard]
 import { TranscriptionServiceOpenAI } from "@copilotkit/voice";
 import { OpenAI } from "openai";
 
@@ -18,3 +17,4 @@ export function createTranscriptionService(
     }),
   });
 }
+// @endregion[transcription-service-guard]

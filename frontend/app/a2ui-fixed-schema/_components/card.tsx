@@ -1,3 +1,4 @@
+// ADDED: the demo imports this file, but no Code tab or snippet on the page shows it (taken from the showcase demo the Code tab is built from).
 import * as React from "react";
 
 /**
@@ -10,7 +11,7 @@ export const Card = React.forwardRef<
 >(({ className = "", ...props }, ref) => (
   <div
     ref={ref}
-    className={`rounded-xl border border-neutral-200 bg-white text-neutral-950 shadow-sm ${className}`}
+    className={`rounded-xl border border-neutral-200 bg-white text-neutral-950 shadow-sm dark:border-border dark:bg-card dark:text-foreground ${className}`}
     {...props}
   />
 ));
@@ -34,7 +35,7 @@ export const CardTitle = React.forwardRef<
 >(({ className = "", ...props }, ref) => (
   <h3
     ref={ref}
-    className={`text-base font-semibold leading-none tracking-tight text-neutral-900 ${className}`}
+    className={`text-base font-semibold leading-none tracking-tight text-neutral-900 dark:text-foreground ${className}`}
     {...props}
   />
 ));

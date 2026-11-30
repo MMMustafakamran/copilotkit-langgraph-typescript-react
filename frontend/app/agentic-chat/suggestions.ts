@@ -1,3 +1,4 @@
+// ADDED: the CopilotChat page calls useAgenticChatSuggestions ("a demo hook") but its Code tab never shows this file; showcase file, unchanged.
 "use client";
 
 import { useConfigureSuggestions } from "@copilotkit/react-core/v2";

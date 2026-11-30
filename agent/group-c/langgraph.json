@@ -1,0 +1,17 @@
+{
+  "node_version": "20",
+  "dependencies": [".."],
+  "graphs": {
+    "shared_state_read_write": "../src/showcase/shared-state-read-write.ts:graph",
+    "shared_state_streaming": "../src/showcase/shared-state-streaming.ts:graph",
+    "readonly_state_agent_context": "../src/showcase/readonly-state.ts:graph",
+    "hitl_in_chat": "../src/showcase/hitl-in-chat.ts:graph",
+    "interrupt_agent": "../src/showcase/interrupt-agent.ts:graph",
+    "frontend_tools": "../src/showcase/frontend-tools.ts:graph",
+    "governed_actions_interrupt": "../src/showcase/governed-actions-interrupt.ts:graph",
+    "subagents": "../src/showcase/subagents.ts:showcaseGraph",
+    "agent_app_context_graph": "../src/showcase/agent-app-context-graph.ts:graph",
+    "agent_app_context_prebuilt": "../src/showcase/agent-app-context-prebuilt.ts:agenticChatGraph"
+  },
+  "env": "../.env"
+}

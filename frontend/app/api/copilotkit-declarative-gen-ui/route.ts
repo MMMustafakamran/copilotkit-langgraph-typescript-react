@@ -1,13 +1,8 @@
-// Dedicated runtime for the Declarative Generative UI (A2UI — Dynamic Schema)
-// cell. Unlike langgraph-python, which lets the runtime inject the A2UI tool,
-// the backend agent owns `generate_a2ui` as a server tool: it makes its own
-// forced `render_a2ui` model call, validates the surface (retrying on
-// errors) and returns the `a2ui_operations` container, which the A2UI
-// middleware detects in the tool result and paints with the page's catalog.
-//
-// Reference:
-// - showcase/integrations/langgraph-python/src/app/api/copilotkit-declarative-gen-ui/route.ts
-// - src/demo_agents/a2ui_dynamic.py (the backend agent)
+// ADDED: the page's provider points at /api/copilotkit-declarative-gen-ui, but the Code tab shows only
+// src/app/api/copilotkit/route.ts, which registers no "declarative-gen-ui" agent. This runtime is the
+// showcase's: the agent brings its own generate_a2ui tool, so `injectA2UITool: false` (A2UI page,
+// "Customize or opt out").
+// Dedicated runtime for the Declarative Generative UI (A2UI — Dynamic Schema) cell.
 
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
@@ -15,43 +10,34 @@ import {
   CopilotRuntime,
   createCopilotRuntimeHandler,
 } from "@copilotkit/runtime/v2";
-import { HttpAgent } from "@ag-ui/client";
-import { extractForwardedHeaders } from "@/lib/header-forwarding";
+import { LangGraphAgent } from "@copilotkit/runtime/langgraph";
 
-const AGENT_URL = "http://localhost:8163"; // HARNESS: page agents run on 8163 (doc: process.env.AGENT_URL || "http://localhost:8000"; AGENT_URL in .env.local is the quickstart agent)
+const LANGGRAPH_URL =
+  "http://localhost:8163"; // CHANGED: the group B agent server (LANGGRAPH_DEPLOYMENT_URL is the quickstart agent in this app; never 8123)
 
-// Build per-request so inbound `x-aimock-context` (and other `x-*` headers)
-// is forwarded onto the outbound call to the Python agent_server. See
-// `src/lib/header-forwarding.ts` for the rationale.
+const declarativeGenUiAgent = new LangGraphAgent({
+  deploymentUrl: `${LANGGRAPH_URL}/`,
+  graphId: "a2ui_dynamic",
+  langsmithApiKey: process.env.LANGSMITH_API_KEY || "",
+});
+
+const runtime = new CopilotRuntime({
+  // @ts-ignore -- see main route.ts
+  agents: { "declarative-gen-ui": declarativeGenUiAgent },
+  // The graph owns generate_a2ui using the pinned LangGraph adapter.
+  a2ui: {
+    injectA2UITool: false,
+    defaultCatalogId: "declarative-gen-ui-catalog",
+  },
+});
+
 export const POST = async (req: NextRequest) => {
   try {
-    const headers = extractForwardedHeaders(req);
-
-    const runtime = new CopilotRuntime({
-      agents: {
-        "declarative-gen-ui": new HttpAgent({
-          url: `${AGENT_URL}/declarative_gen_ui`,
-          headers,
-        }),
-      },
-      a2ui: {
-        // The backend owns `generate_a2ui` (src/demo_agents/a2ui_dynamic.py) and
-        // returns an `a2ui_operations` container in its tool result; the
-        // middleware still runs to paint it. `false` is load-bearing: a
-        // provider catalog otherwise defaults injection on, which would hand
-        // the model a second, frontend-side `render_a2ui` tool.
-        injectA2UITool: false,
-        // The catalog the page registers (declarative-gen-ui/a2ui/catalog.ts).
-        defaultCatalogId: "declarative-gen-ui-catalog",
-      },
-    });
-
     const copilotHandler = createCopilotRuntimeHandler({
       runtime,
       basePath: "/api/copilotkit-declarative-gen-ui",
       mode: "single-route",
     });
-
     return await copilotHandler(req);
   } catch (error: unknown) {
     const e = error as { message?: string; stack?: string };

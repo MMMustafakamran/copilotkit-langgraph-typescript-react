@@ -1,8 +1,9 @@
-"use client"; // HARNESS: Next route needs a client component
-// Doc: https://docs.copilotkit.ai/openai-agents-python/prebuilt-components/chat-controls ("Capture message feedback")
+"use client"; // ADDED: Next route needs a client component
+// Doc: prebuilt-components/chat-controls ("Capture message feedback (thumbs up / down)"), verbatim.
+// Runs inside the app's root provider (the quickstart's CopilotKitProvider).
 import { CopilotChat } from "@copilotkit/react-core/v2";
 
-// HARNESS: `analytics` is used by the snippet but never defined. Stub records calls on the page.
+// ADDED: `analytics` is used by the snippet but never defined. Stub records calls on the page.
 const analytics = {
   track: (event: string, props: Record<string, unknown>) => {
     console.log("analytics.track", event, props);

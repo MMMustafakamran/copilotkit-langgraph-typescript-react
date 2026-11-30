@@ -1,3 +1,4 @@
+// ADDED: imported by chat/composer.tsx; not on the Headless UI page's Code tab. Showcase file, unchanged.
 "use client";
 
 /**

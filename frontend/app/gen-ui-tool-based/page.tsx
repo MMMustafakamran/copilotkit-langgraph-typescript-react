@@ -1,5 +1,4 @@
 "use client";
-// HARNESS: the doc shows only the useComponent call; page, BarChart/PieChart and schemas are the showcase demo (src/app/demos/gen-ui-tool-based). agent name gen-ui-tool-based registered in harness/agents-b.ts.
 
 import React from "react";
 import {
@@ -12,23 +11,19 @@ import { PieChart, pieChartPropsSchema } from "./pie-chart";
 import { useSuggestions } from "./suggestions";
 
 function Chat() {
-  // @region[bar-chart-renderer]
   useComponent({
     name: "render_bar_chart",
     description: "Display a bar chart with labeled numeric values.",
     parameters: barChartPropsSchema,
     render: BarChart,
   });
-  // @endregion[bar-chart-renderer]
 
-  // @region[pie-chart-renderer]
   useComponent({
     name: "render_pie_chart",
     description: "Display a pie chart with labeled numeric values.",
     parameters: pieChartPropsSchema,
     render: PieChart,
   });
-  // @endregion[pie-chart-renderer]
 
   useSuggestions();
 

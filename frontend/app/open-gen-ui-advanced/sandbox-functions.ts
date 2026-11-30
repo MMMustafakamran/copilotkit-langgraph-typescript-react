@@ -1,4 +1,3 @@
-// @region[sandbox-function-registration]
 import { z } from "zod";
 
 /**
@@ -68,4 +67,3 @@ export const openGenUiSandboxFunctions = [
     },
   },
 ];
-// @endregion[sandbox-function-registration]

@@ -17,14 +17,18 @@ import {
   CopilotRuntime,
   createCopilotRuntimeHandler,
 } from "@copilotkit/runtime/v2";
-// HARNESS: the page only describes this route ("points an HttpAgent at the agent's endpoint and
-// registers it under both the page's agent name and default") and shows no code; showcase route,
-// agent pointed at backend/a_agent_config.py on the group A backend.
-import { HttpAgent } from "@ag-ui/client";
+import { LangGraphAgent } from "@copilotkit/runtime/langgraph";
 
-const agentConfigAgent = new HttpAgent({ url: "http://localhost:8162/agent-config" }); // HARNESS
+const LANGGRAPH_URL =
+  "http://localhost:8162"; // CHANGED: doc `process.env.LANGGRAPH_DEPLOYMENT_URL || "http://localhost:8123"`; here LANGGRAPH_DEPLOYMENT_URL is the quickstart server (8161), agent_config_agent runs on 8162 (agent/group-a/langgraph.json)
 
-const agents: Record<string, HttpAgent> = {
+const agentConfigAgent = new LangGraphAgent({
+  deploymentUrl: LANGGRAPH_URL,
+  graphId: "agent_config_agent",
+  langsmithApiKey: process.env.LANGSMITH_API_KEY || "",
+});
+
+const agents: Record<string, LangGraphAgent> = {
   // The page's <CopilotKit agent="agent-config-demo"> resolves here.
   "agent-config-demo": agentConfigAgent,
   // Internal components (headless-chat, example-canvas) call `useAgent()`

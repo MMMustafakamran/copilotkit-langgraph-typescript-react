@@ -1,21 +1,27 @@
-// HARNESS: the Threads Drawer page needs a runtime connected to CopilotKit Intelligence (the page
-// says so but its snippet only points at "/api/copilotkit"). This harness's main /api/copilotkit route
-// has no `intelligence`, so the drawer page points here: the quickstart runtime plus the
-// `intelligence` / `identifyUser` options exactly as headless-threads shows them.
+// CHANGED: the Threads Drawer page's runtime. The page says threads need CopilotKit Intelligence and
+// points its provider at "/api/copilotkit": the reader's quickstart runtime, which is connected to
+// Intelligence. This is that quickstart route (app/api/copilotkit-quickstart) on its own path, with
+// the `default` alias below; the harness's /api/copilotkit serves the other guide pages without
+// Intelligence.
 import {
   CopilotKitIntelligence,
   CopilotRuntime,
   createCopilotRuntimeHandler,
 } from "@copilotkit/runtime/v2";
-import { HttpAgent } from "@ag-ui/client";
+import { LangGraphAgent } from "@copilotkit/runtime/langgraph";
 
-const agent = new HttpAgent({ url: "http://localhost:8162/threads" }); // HARNESS: group A backend
+const sampleAgent = new LangGraphAgent({
+  deploymentUrl:  process.env.LANGGRAPH_DEPLOYMENT_URL || "http://localhost:8123", // CHANGED: LANGGRAPH_DEPLOYMENT_URL=http://localhost:8161 in .env.local (the doc's own override)
+  graphId: "sample_agent",
+  langsmithApiKey: process.env.LANGSMITH_API_KEY || "",
+});
 
 const runtime = new CopilotRuntime({
   agents: {
-    openai_agent: agent,
-    // HARNESS: the Threads Drawer page's provider has no agentId, so it resolves to "default".
-    default: agent,
+    sample_agent: sampleAgent,
+    // CHANGED: the drawer page's <CopilotKitProvider> has no agentId, so the drawer and the chat
+    // resolve "default" (the page's own resolution order); alias it to the quickstart agent.
+    default: sampleAgent,
   },
   intelligence: new CopilotKitIntelligence({
     apiKey: process.env.CPK_INTELLIGENCE_API_KEY!,
@@ -29,7 +35,7 @@ const runtime = new CopilotRuntime({
 
 const handler = createCopilotRuntimeHandler({
   runtime,
-  basePath: "/api/copilotkit-intelligence", // HARNESS: own path (doc: "/api/copilotkit")
+  basePath: "/api/copilotkit-intelligence", // CHANGED: own path (doc: "/api/copilotkit")
 });
 
 export const GET = handler;

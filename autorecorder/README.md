@@ -6,8 +6,8 @@ and show the code that implements it, switch to the browser and drive the live
 feature. The clips are silent — the pacing carries them, and there is no audio
 stage in the pipeline.
 
-Currently configured for **OpenAI Agents (Python) + React**: the pages of
-https://docs.copilotkit.ai/openai-agents-python, one route each in the Next.js
+Currently configured for **LangGraph (TypeScript) + React**: the pages of
+https://docs.copilotkit.ai/langgraph-typescript, one route each in the Next.js
 app (`../frontend`). Only the pages that are ✅ in `../assignment.json` are
 filmed.
 
@@ -49,7 +49,7 @@ npm run record            # every working page, in order
 | `--filter=<query>` | Record every page whose id or name contains the query |
 | `--force` | Record even if the pre-flight health check fails |
 
-Videos land in `videos/` as `OAP-react-<NN>-<name>.webm` (prefix from
+Videos land in `videos/` as `LGT-react-<NN>-<name>.webm` (prefix from
 `config/project.config.ts`), 1920×1080, ~25fps (Playwright's capture rate; it is
 not configurable).
 
@@ -138,10 +138,10 @@ unexplained failure and is treated as one.
 ## Reading the summary
 
 ```
-   ✅ [PASS]  (24.1s) Frontend Tools -> OAP-react-12-FrontendTools.webm
-   ⚠️  [PASS*] (31.7s) Slots -> OAP-react-03-Slots.webm
+   ✅ [PASS]  (24.1s) Frontend Tools -> LGT-react-12-FrontendTools.webm
+   ⚠️  [PASS*] (31.7s) Slots -> LGT-react-03-Slots.webm
         · Doc page (…/custom-look-and-feel/slots): Timeout 25000ms exceeded
-   ❌ [FAIL]  (19.4s) MCP Apps -> OAP-react-16-McpApps.webm
+   ❌ [FAIL]  (19.4s) MCP Apps -> LGT-react-16-McpApps.webm
         · Demo step failed: Agent never produced a response within 30s
 ```
 
@@ -243,7 +243,7 @@ to be built before anything is typed.
 
 ## CLI
 
-The quickstart's `npx copilotkit@latest init --framework openai-agents-python`
+The quickstart's `npx copilotkit@latest create` (Start from scratch)
 step is not filmed as a terminal flow here: `config/cli.config.ts` defines no
 flows, and the quickstart clip films the app built from the page. The CLI
 pipeline (`npm run capture`, `npm run render`, `npm run cli:videos`) stays

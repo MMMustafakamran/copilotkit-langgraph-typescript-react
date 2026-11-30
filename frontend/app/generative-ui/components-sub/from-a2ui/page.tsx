@@ -1,16 +1,17 @@
 "use client";
 // Doc: generative-ui/components/from-a2ui "After" catalog (appUI acme/flights@1) and "After" provider, verbatim.
-// HARNESS: the Airport and Arrow React components (the page keeps "your renderers" but never shows them),
-// the zod import, and a chat on openai_agent (the quickstart agent).
+// ADDED: the Airport and Arrow React components (the page keeps "your renderers" but never shows them),
+// the zod import, and a chat on components-agent (passes the run's tools and context to its model).
+// CHANGED: runtimeUrl "/api/copilotkit-components", the Components pages' runtime (doc: "/api/copilotkit").
 import { z } from "zod";
 import { CopilotKitProvider, CopilotChat } from "@copilotkit/react-core/v2";
 import "@copilotkit/react-core/v2/styles.css";
 import { createGenerativeUI, standardUI } from "@copilotkit/react-core/v2/generative-ui";
 
-function Airport({ code, city }: { code: string; city: string }) { // HARNESS
+function Airport({ code, city }: { code: string; city: string }) { // ADDED:
   return <div className="inline-block border rounded p-2 text-center"><b>{code}</b><div className="text-xs">{city}</div></div>;
 }
-function Arrow() { // HARNESS
+function Arrow() { // ADDED:
   return <span className="mx-2 text-xl">→</span>;
 }
 
@@ -29,8 +30,8 @@ export const appUI = createGenerativeUI({
 
 export default function Page() {
   return (
-    <CopilotKitProvider runtimeUrl="/api/copilotkit" generativeUI={{ ui: appUI }}>
-      <div style={{ height: "100vh" }}><CopilotChat agentId="openai_agent" /></div>
+    <CopilotKitProvider runtimeUrl="/api/copilotkit-components" generativeUI={{ ui: appUI }}>
+      <div style={{ height: "100vh" }}><CopilotChat agentId="components-agent" /></div>
     </CopilotKitProvider>
   );
 }

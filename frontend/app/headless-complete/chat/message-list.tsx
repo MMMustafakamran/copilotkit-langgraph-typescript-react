@@ -1,3 +1,4 @@
+// ADDED: the page shows MessageList as excerpts; the file itself is not on its Code tab. Showcase file, unchanged.
 "use client";
 
 /**

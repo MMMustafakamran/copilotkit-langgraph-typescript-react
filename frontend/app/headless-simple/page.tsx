@@ -1,3 +1,4 @@
+// ADDED: the Headless UI page shows only excerpts of chat.tsx for the minimal example; the route that mounts it is the showcase file, unchanged.
 "use client";
 
 /**

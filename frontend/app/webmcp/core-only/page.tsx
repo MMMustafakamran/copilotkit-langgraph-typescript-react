@@ -1,5 +1,5 @@
 "use client";
-// HARNESS: loads the doc's webmcp.ts (CopilotKitCore, no provider, no agent) in the browser.
+// CHANGED: loads the doc's webmcp.ts (CopilotKitCore, no provider, no agent) in the browser.
 import { useEffect, useState } from "react";
 
 export default function CoreOnlyPage() {

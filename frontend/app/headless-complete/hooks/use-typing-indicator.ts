@@ -1,3 +1,4 @@
+// ADDED: imported by chat/chat.tsx; not on the Headless UI page's Code tab. Showcase file, unchanged.
 // Decides whether to render the "agent is thinking" indicator below the
 // last message. Show it when the agent is running AND the trailing
 // message is the user's, OR is an assistant message that hasn't started

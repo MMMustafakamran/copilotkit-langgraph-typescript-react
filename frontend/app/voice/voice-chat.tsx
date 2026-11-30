@@ -1,5 +1,4 @@
-// HARNESS: the Voice doc imports "./voice-chat" (VoiceChat) but never shows it. Copied verbatim
-// from the showcase: reference/showcase/src/app/demos/voice/voice-chat.tsx (FINDINGS proposal).
+// ADDED: page.tsx renders <VoiceChat />, which the Voice page never shows (it says to render <CopilotChat /> in its place); showcase wrapper with the sample-audio button, unchanged.
 "use client";
 
 import { useCallback } from "react";

@@ -1,3 +1,4 @@
+// ADDED: imported by page.tsx; not on the Slots page's Code tab. Showcase file, unchanged.
 "use client";
 
 import { useConfigureSuggestions } from "@copilotkit/react-core/v2";

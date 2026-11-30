@@ -1,13 +1,16 @@
-// Doc: /openai-agents-python/headless-threads, step 1 "server.ts" (verbatim below the HARNESS block).
-// HARNESS (begin): the snippet uses `agent` and `verifyAppSession` but never defines them, and
-// shows no route/handler. Minimal stand-ins so the route can load at all:
+// Doc: headless-threads, step "Configure your Runtime with CopilotKit Intelligence" (server.ts), verbatim below the ADDED block.
+// ADDED (begin): the snippet uses `agent` and `verifyAppSession` but never defines them, and shows no
+// route handler. Stand-ins so the route can load at all: the reader's quickstart agent, and a fixed user.
 import { createCopilotRuntimeHandler } from "@copilotkit/runtime/v2";
-import { HttpAgent } from "@ag-ui/client";
-const agent = new HttpAgent({ url: "http://localhost:8162/threads" }); // HARNESS: group A backend
+import { LangGraphAgent } from "@copilotkit/runtime/langgraph";
+const agent = new LangGraphAgent({
+  deploymentUrl: process.env.LANGGRAPH_DEPLOYMENT_URL || "http://localhost:8123", // CHANGED: LANGGRAPH_DEPLOYMENT_URL=http://localhost:8161 (the quickstart's sample_agent)
+  graphId: "sample_agent",
+});
 async function verifyAppSession(_request: Request) {
-  return { user: { id: "qa-user", name: "QA User" } }; // HARNESS: no auth in this harness
+  return { user: { id: "qa-user", name: "QA User" } }; // ADDED: no sign-in in this harness
 }
-// HARNESS (end)
+// ADDED (end)
 
 import {
   CopilotKitIntelligence,
@@ -42,7 +45,7 @@ const runtime = new CopilotRuntime({
   // lockKeyPrefix: "my-app",          // Custom Redis key prefix for the lock
 });
 
-// HARNESS: Next.js bindings (the doc shows none for server.ts).
+// ADDED: Next.js bindings (the doc shows none for server.ts).
 const handler = createCopilotRuntimeHandler({ runtime, basePath: "/api/copilotkit-threads" });
 export const GET = handler;
 export const POST = handler;

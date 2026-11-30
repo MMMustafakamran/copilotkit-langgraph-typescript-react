@@ -1,14 +1,16 @@
 "use client";
 // Doc: generative-ui/components/surfaces "Add a page target" (FeaturedProducts) verbatim, and the
-// "When a component fails" provider. HARNESS: Product / ProductRow (used, never defined on the page),
-// sample products, and the layout around them.
+// "When a component fails" provider. ADDED: Product / ProductRow (used, never defined on the page),
+// sample products, the layout around them, and a chat on components-agent (passes the run's tools and
+// context to its model).
+// CHANGED: runtimeUrl "/api/copilotkit-components", the Components pages' runtime (doc: "/api/copilotkit").
 import { CopilotKitProvider, CopilotChat } from "@copilotkit/react-core/v2";
 import "@copilotkit/react-core/v2/styles.css";
 import { GenerativeUISurface } from "@copilotkit/react-core/v2/generative-ui";
 import { shopUI } from "../catalogs/catalog";
 
-type Product = { name: string; price: number }; // HARNESS
-function ProductRow({ products }: { products: Product[] }) { // HARNESS
+type Product = { name: string; price: number }; // ADDED:
+function ProductRow({ products }: { products: Product[] }) { // ADDED:
   return <div className="flex gap-4">{products.map((p) => <div key={p.name} className="border p-3 rounded">{p.name} - ${p.price}</div>)}</div>;
 }
 
@@ -27,7 +29,7 @@ export function FeaturedProducts({ products }: { products: Product[] }) {
 export default function Page() {
   return (
     <CopilotKitProvider
-      runtimeUrl="/api/copilotkit"
+      runtimeUrl="/api/copilotkit-components"
       generativeUI={{
         ui: shopUI,
         errorBoundary: {
@@ -40,7 +42,7 @@ export default function Page() {
         <div className="flex-1 p-6"><h2 className="font-semibold mb-3">Featured Products</h2>
           <FeaturedProducts products={[{ name: "Classic Tee", price: 20 }, { name: "Canvas Tote", price: 15 }]} />
         </div>
-        <div className="w-[420px] border-l"><CopilotChat agentId="openai_agent" /></div>
+        <div className="w-[420px] border-l"><CopilotChat agentId="components-agent" /></div>
       </div>
     </CopilotKitProvider>
   );

@@ -1,6 +1,6 @@
 "use client";
-// HARNESS: the page shows AgentTrigger but not where to mount it. Provider + a chat (to see the
-// messages the button sends) on the doc's Python graph (backend/programmatic_control.py).
+// ADDED: the page shows AgentTrigger but not where to mount it. Provider + a chat (to see the
+// messages the button sends) on the page's frontend-tools.ts graph (agent/src/showcase/frontend-tools.ts).
 import { CopilotKit, CopilotChat } from "@copilotkit/react-core/v2";
 import { AgentTrigger } from "./AgentTrigger";
 

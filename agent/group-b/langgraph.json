@@ -1,0 +1,17 @@
+{
+  "node_version": "20",
+  "dependencies": [".."],
+  "graphs": {
+    "gen_ui_tool_based": "../src/showcase/gen-ui-tool-based.ts:graph",
+    "tool_rendering": "../src/showcase/tool-rendering.ts:graph",
+    "a2ui_dynamic": "../src/showcase/a2ui-dynamic.ts:graph",
+    "a2ui_fixed": "../src/showcase/a2ui-fixed.ts:graph",
+    "byoc_json_render": "../src/showcase/byoc-json-render.ts:graph",
+    "byoc_hashbrown": "../src/showcase/byoc-hashbrown.ts:graph",
+    "mcp_apps": "../src/showcase/mcp-apps.ts:graph",
+    "open_gen_ui": "../src/showcase/open-gen-ui.ts:graph",
+    "open_gen_ui_advanced": "../src/showcase/open-gen-ui-advanced.ts:graph",
+    "components_agent": "../src/showcase/components-agent.ts:graph"
+  },
+  "env": "../.env"
+}

@@ -1,5 +1,5 @@
-"use client"; // HARNESS: doc snippet has no directive (uses useState).
-import { ThreadSidebar } from "./ThreadSidebar"; // HARNESS: doc App.tsx uses ThreadSidebar without importing it.
+"use client"; // ADDED: doc snippet has no directive (uses useState).
+import { ThreadSidebar } from "./ThreadSidebar"; // ADDED: doc App.tsx uses ThreadSidebar without importing it.
 import { CopilotChat } from "@copilotkit/react-core/v2"; // [!code highlight]
 import { useState } from "react";
 
@@ -14,4 +14,4 @@ function App() {
   );
 }
 
-export { App }; // HARNESS: doc never exports App.
+export { App }; // ADDED: doc never exports App.

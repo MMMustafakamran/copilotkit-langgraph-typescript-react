@@ -1,3 +1,4 @@
+// ADDED: imported by slot-wrappers.tsx; not on the Slots page's Code tab. Showcase file, unchanged.
 "use client";
 
 import React, { useCallback, useState } from "react";

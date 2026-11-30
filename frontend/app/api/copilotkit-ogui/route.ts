@@ -4,7 +4,7 @@ import {
   CopilotRuntime,
   createCopilotRuntimeHandler,
 } from "@copilotkit/runtime/v2";
-import { HttpAgent } from "@ag-ui/client"; // HARNESS: OpenAI Agents backend over AG-UI instead of the showcase LangGraph agent
+import { LangGraphAgent } from "@copilotkit/runtime/langgraph";
 
 // Dedicated runtime for the Open Generative UI demos.
 // Isolated here because the `openGenerativeUI` runtime flag sets
@@ -12,11 +12,21 @@ import { HttpAgent } from "@ag-ui/client"; // HARNESS: OpenAI Agents backend ove
 // causes the CopilotKit provider's setTools effect to wipe per-demo
 // `useFrontendTool`/`useComponent` registrations in the default runtime.
 
+const LANGGRAPH_URL =
+  "http://localhost:8163"; // CHANGED: the group B agent server (LANGGRAPH_DEPLOYMENT_URL is the quickstart agent in this app; never 8123)
 
-const openGenUiAgent = new HttpAgent({ url: "http://localhost:8163/open-gen-ui" }) // HARNESS: OpenAI Agents backend;
-const openGenUiAdvancedAgent = new HttpAgent({ url: "http://localhost:8163/open-gen-ui-advanced" }) // HARNESS: OpenAI Agents backend;
+const openGenUiAgent = new LangGraphAgent({
+  deploymentUrl: `${LANGGRAPH_URL}/`,
+  graphId: "open_gen_ui",
+  langsmithApiKey: process.env.LANGSMITH_API_KEY || "",
+});
+const openGenUiAdvancedAgent = new LangGraphAgent({
+  deploymentUrl: `${LANGGRAPH_URL}/`,
+  graphId: "open_gen_ui_advanced",
+  langsmithApiKey: process.env.LANGSMITH_API_KEY || "",
+});
 
-const agents: Record<string, HttpAgent> = {
+const agents: Record<string, LangGraphAgent> = {
   "open-gen-ui": openGenUiAgent,
   "open-gen-ui-advanced": openGenUiAdvancedAgent,
 };
@@ -24,23 +34,20 @@ const agents: Record<string, HttpAgent> = {
 export const POST = async (req: NextRequest) => {
   try {
     const copilotHandler = createCopilotRuntimeHandler({
-      // @region[minimal-runtime-flag]
-      // @region[advanced-runtime-config]
       // Server-side config is identical for the minimal and advanced cells —
       // the advanced behaviour (sandbox -> host function calls) is wired
       // entirely on the frontend via `openGenerativeUI.sandboxFunctions` on
       // the provider. The single `openGenerativeUI` flag below turns on
       // Open Generative UI for the listed agent(s); the runtime middleware
-      // converts each agent's `generateSandboxedUi` tool call into
+      // converts each agent's streamed `generateSandboxedUi` tool call into
       // `open-generative-ui` activity events.
       runtime: new CopilotRuntime({
+        // @ts-ignore -- see main route.ts
         agents,
         openGenerativeUI: {
           agents: ["open-gen-ui", "open-gen-ui-advanced"],
         },
       }),
-      // @endregion[advanced-runtime-config]
-      // @endregion[minimal-runtime-flag],
       basePath: "/api/copilotkit-ogui",
       mode: "single-route",
     });

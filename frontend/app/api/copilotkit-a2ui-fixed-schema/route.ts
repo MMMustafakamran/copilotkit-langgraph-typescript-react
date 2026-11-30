@@ -1,52 +1,31 @@
-// Dedicated runtime for the A2UI — Fixed Schema cell. Splitting into its
-// own endpoint lets us set `a2ui.injectA2UITool: false` — the backend agent
-// owns the `display_flight` server tool which emits its own
-// `a2ui_operations` container directly in the tool result.
-//
-// Reference:
-// - showcase/integrations/langgraph-python/src/app/api/copilotkit-a2ui-fixed-schema/route.ts
-// - src/demo_agents/a2ui_fixed.py (the backend agent)
-
+// ADDED: the page's provider points at /api/copilotkit-a2ui-fixed-schema; the page shows only the runtime
+// options ("Turn off tool injection on the runtime"), so the agent and the handler around them are added.
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import {
   CopilotRuntime,
   createCopilotRuntimeHandler,
 } from "@copilotkit/runtime/v2";
-import { HttpAgent } from "@ag-ui/client";
-import { extractForwardedHeaders } from "@/lib/header-forwarding";
+import { LangGraphAgent } from "@copilotkit/runtime/langgraph";
 
-const AGENT_URL = "http://localhost:8163"; // HARNESS: page agents run on 8163 (doc: process.env.AGENT_URL || "http://localhost:8000"; AGENT_URL in .env.local is the quickstart agent)
+// ADDED: the page's `agent`: the a2ui_fixed graph (src/agent/a2ui-fixed.ts) on the group B agent server.
+const agent = new LangGraphAgent({
+  deploymentUrl: "http://localhost:8163", // CHANGED: group B agent server (never 8123)
+  graphId: "a2ui_fixed",
+});
 
-// Build per-request so inbound `x-aimock-context` (and other `x-*` headers)
-// is forwarded onto the outbound call to the Python agent_server. See
-// `src/lib/header-forwarding.ts` for the rationale.
+const runtime = new CopilotRuntime({
+  agents: { "a2ui-fixed-schema": agent },
+  a2ui: { injectA2UITool: false, agents: ["a2ui-fixed-schema"] },
+});
+
 export const POST = async (req: NextRequest) => {
   try {
-    const headers = extractForwardedHeaders(req);
-    const a2uiFixedSchemaAgent = new HttpAgent({
-      url: `${AGENT_URL}/a2ui_fixed_schema`,
-      headers,
-    });
-
-    const runtime = new CopilotRuntime({
-      agents: { "a2ui-fixed-schema": a2uiFixedSchemaAgent },
-      a2ui: {
-        // The backend agent emits its own `a2ui_operations` container inside
-        // `display_flight` (see src/demo_agents/a2ui_fixed.py). We still run
-        // the A2UI middleware so it detects the container in tool results and
-        // forwards surfaces to the frontend — but we do NOT inject a runtime
-        // `render_a2ui` tool on top of the agent's existing tools.
-        injectA2UITool: false,
-      },
-    });
-
     const copilotHandler = createCopilotRuntimeHandler({
       runtime,
       basePath: "/api/copilotkit-a2ui-fixed-schema",
       mode: "single-route",
     });
-
     return await copilotHandler(req);
   } catch (error: unknown) {
     const e = error as { message?: string; stack?: string };

@@ -1,5 +1,6 @@
-"use client"; // HARNESS
-// Doc: https://docs.copilotkit.ai/openai-agents-python/custom-look-and-feel/markdown ("Restyle individual HTML tags"), verbatim
+"use client"; // ADDED: Next route needs a client component
+// Doc: custom-look-and-feel/markdown ("Restyle individual HTML tags"), verbatim.
+// Runs inside the app's root provider (the quickstart's CopilotKitProvider).
 import { CopilotChat } from "@copilotkit/react-core/v2";
 
 export function Chat() {
@@ -27,7 +28,7 @@ export function Chat() {
   );
 }
 
-// HARNESS: route export + visible styles for the classes the doc assigns.
+// ADDED: route export + visible styles for the classes the doc assigns (the page gives no CSS for them).
 export default function Page() {
   return (
     <>

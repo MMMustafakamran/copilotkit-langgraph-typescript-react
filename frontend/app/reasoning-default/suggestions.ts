@@ -19,4 +19,4 @@ export function useReasoningDefaultSuggestions() {
     ],
     available: "always",
   });
-}
+}

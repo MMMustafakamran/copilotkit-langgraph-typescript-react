@@ -1,3 +1,4 @@
+// ADDED: imported by chat.tsx; never shown on the Headless UI page. Showcase file, unchanged.
 "use client";
 
 /** Bottom-of-chat input. Enter sends, Shift+Enter inserts a newline. */
@@ -39,7 +40,7 @@ export function Composer({
           }}
           placeholder="Message the agent..."
           className={cn(
-            "min-h-[40px] max-h-40 flex-1 resize-none border-0 bg-transparent",
+            "min-h-[40px] max-h-40 flex-1 resize-none border-0 bg-transparent dark:bg-transparent",
             "px-2 py-2 text-sm shadow-none",
             "focus-visible:ring-0 focus-visible:border-transparent",
           )}

@@ -1,3 +1,4 @@
+// ADDED: suggestions hook behind <Suggestions />, never shown on the CopilotPopup page; showcase file, unchanged.
 "use client";
 
 import { useConfigureSuggestions } from "@copilotkit/react-core/v2";

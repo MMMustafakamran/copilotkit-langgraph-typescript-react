@@ -26,7 +26,6 @@ import { VISUALIZATION_DESIGN_SKILL } from "./design-skill";
 import { Chat } from "./chat";
 
 export default function OpenGenUiDemo() {
-  // @region[minimal-provider-setup]
   // Minimal Open Generative UI frontend: the built-in activity renderer is
   // registered by CopilotKitProvider, so a plain <CopilotChat /> is enough —
   // no custom tool renderers, no activity-renderer registration.
@@ -45,5 +44,4 @@ export default function OpenGenUiDemo() {
       </div>
     </CopilotKit>
   );
-  // @endregion[minimal-provider-setup]
 }

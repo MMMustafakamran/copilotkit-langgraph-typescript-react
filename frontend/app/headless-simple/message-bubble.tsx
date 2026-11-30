@@ -1,3 +1,4 @@
+// ADDED: imported by chat.tsx (UserBubble / AssistantBubble); never shown on the Headless UI page. Showcase file, unchanged.
 "use client";
 
 /** User and assistant bubbles. Plain text only — Simple skips markdown. */

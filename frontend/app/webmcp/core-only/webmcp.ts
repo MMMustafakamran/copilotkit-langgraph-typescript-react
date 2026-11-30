@@ -22,7 +22,7 @@ export const copilotkit = new CopilotKitCore({
   ],
 });
 
-// HARNESS: searchOrders is called above but never defined on the page.
+// ADDED: searchOrders is called above but never defined on the page.
 async function searchOrders(status: "open" | "shipped" | "delivered") {
   return [{ id: "A-1002", status, total: 18 }];
 }

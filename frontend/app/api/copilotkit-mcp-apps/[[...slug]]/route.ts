@@ -1,4 +1,3 @@
-// Verbatim from the MCP Apps page Code tab (copilotkit-mcp-apps/[[...slug]]/route.ts). HARNESS: only the region markers below are added.
 // CopilotKit runtime for the MCP Apps cell — shared by two demos:
 //   - headless-complete (cell exercises MCP Apps rendering via a hand-rolled
 //     useRenderActivityMessage in use-rendered-messages.tsx)
@@ -20,33 +19,41 @@ import {
   CopilotRuntime,
   createCopilotRuntimeHandler,
 } from "@copilotkit/runtime/v2";
-import { HttpAgent } from "@ag-ui/client"; // HARNESS: OpenAI Agents backend over AG-UI instead of the showcase LangGraph agent
+import { LangGraphAgent } from "@copilotkit/runtime/langgraph";
 
+const LANGGRAPH_URL =
+  "http://localhost:8163"; // CHANGED: the group B agent server (LANGGRAPH_DEPLOYMENT_URL is the quickstart agent in this app; never 8123)
 
-const headlessCompleteAgent = new HttpAgent({ url: "http://localhost:8162/headless-complete" }) // HARNESS: OpenAI Agents backend;
+const headlessCompleteAgent = new LangGraphAgent({
+  deploymentUrl: `${LANGGRAPH_URL}/`,
+  graphId: "headless_complete",
+  langsmithApiKey: process.env.LANGSMITH_API_KEY || "",
+});
 
-const mcpAppsAgent = new HttpAgent({ url: "http://localhost:8163/mcp-apps" }) // HARNESS: OpenAI Agents backend;
+const mcpAppsAgent = new LangGraphAgent({
+  deploymentUrl: `${LANGGRAPH_URL}/`,
+  graphId: "mcp_apps",
+  langsmithApiKey: process.env.LANGSMITH_API_KEY || "",
+});
 
-// @region[runtime-mcpapps-config]
 // The `mcpApps.servers` config is all you need server-side. The runtime
 // auto-applies the MCP Apps middleware to every registered agent: on each
 // MCP tool call it fetches the associated UI resource and emits an
 // `activity` event that the built-in `MCPAppsActivityRenderer` renders
 // inline in the chat.
 const runtime = new CopilotRuntime({
-  // @ts-ignore
+  // @ts-ignore -- Published CopilotRuntime agents type wraps Record in
+  // MaybePromise<NonEmptyRecord<...>> which rejects plain Records; fixed in
+  // source, pending release.
   agents: {
-    "mcp-apps": mcpAppsAgent,
-    // headless-complete shares this runtime because its cell also exercises
-    // MCP Apps rendering (via a hand-rolled `useRenderActivityMessage` in
-    // `use-rendered-messages.tsx`).
     "headless-complete": headlessCompleteAgent,
+    "mcp-apps": mcpAppsAgent,
   },
   mcpApps: {
     servers: [
       {
         type: "http",
-        url: process.env.MCP_SERVER_URL || "https://mcp.excalidraw.com/mcp", // Doc (openai-agents-python) URL
+        url: process.env.MCP_SERVER_URL || "https://mcp.excalidraw.com",
         // Always pin a stable `serverId`. Without it CopilotKit hashes the
         // URL, and a URL change silently breaks restoration of persisted
         // MCP Apps in prior conversation threads.
@@ -55,7 +62,6 @@ const runtime = new CopilotRuntime({
     ],
   },
 });
-// @endregion[runtime-mcpapps-config]
 
 export const POST = async (req: NextRequest) => {
   try {

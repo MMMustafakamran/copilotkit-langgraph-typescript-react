@@ -1,3 +1,4 @@
+// ADDED: imported by page.tsx (useFrontendToolsSuggestions); not on the Frontend Tools Code tab. Showcase file, unchanged.
 import { useConfigureSuggestions } from "@copilotkit/react-core/v2";
 
 export function useFrontendToolsSuggestions() {

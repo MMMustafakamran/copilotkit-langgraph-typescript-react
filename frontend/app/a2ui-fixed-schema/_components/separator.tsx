@@ -1,3 +1,4 @@
+// ADDED: the demo imports this file, but no Code tab or snippet on the page shows it (taken from the showcase demo the Code tab is built from).
 import * as React from "react";
 
 /**
@@ -19,7 +20,7 @@ export function Separator({
     <div
       role="separator"
       aria-orientation={orientation}
-      className={`shrink-0 bg-neutral-200 ${orientationClasses} ${className}`}
+      className={`shrink-0 bg-neutral-200 dark:bg-border ${orientationClasses} ${className}`}
       {...props}
     />
   );

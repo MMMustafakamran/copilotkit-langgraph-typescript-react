@@ -1,3 +1,4 @@
+// ADDED: imported by page.tsx (Background, DEFAULT_BACKGROUND); not on the Frontend Tools Code tab. Showcase file, unchanged.
 "use client";
 
 import React from "react";

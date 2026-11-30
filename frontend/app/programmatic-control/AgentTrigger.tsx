@@ -1,5 +1,5 @@
 "use client";
-// Doc: https://docs.copilotkit.ai/openai-agents-python/programmatic-control ("Sending a message from code"), verbatim.
+// Doc: programmatic-control ("Sending a message from code", frontend/src/app/agent-trigger.tsx), verbatim.
 
 import { useAgent, useCopilotKit } from "@copilotkit/react-core/v2";
 

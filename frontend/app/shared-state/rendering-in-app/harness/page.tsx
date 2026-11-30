@@ -1,12 +1,13 @@
 "use client";
-// HARNESS: the doc's page with the one change it needs to find an agent: agent="openai_agent" (the
-// quickstart's agent) on the provider. Canvas (verbatim) still calls useAgent() with no id.
+// CHANGED: the doc's app/page.tsx with one change so the provider finds an agent: agent="sample_agent"
+// (the quickstart's agent). Canvas (verbatim) still calls useAgent() with no id. The page gives no agent
+// that keeps `title` / `items` in its state or can add an item, which its "Try it" step needs.
 import { CopilotKit, CopilotSidebar } from "@copilotkit/react-core/v2";
 import { Canvas } from "../../../../components/Canvas";
 
 export default function Page() {
   return (
-    <CopilotKit runtimeUrl="/api/copilotkit" agent="openai_agent">
+    <CopilotKit runtimeUrl="/api/copilotkit" agent="sample_agent">
       <div className="app-shell">
         <Canvas />
         <CopilotSidebar />

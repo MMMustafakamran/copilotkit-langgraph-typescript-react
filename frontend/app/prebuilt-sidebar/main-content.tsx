@@ -1,3 +1,4 @@
+// ADDED: <MainContent /> is a demo component the CopilotSidebar page never shows ("replace them with your own content"); showcase file, unchanged.
 "use client";
 
 import React from "react";

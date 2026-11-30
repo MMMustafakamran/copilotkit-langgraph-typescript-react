@@ -34,7 +34,7 @@ const AGENT_ID = "headless-complete";
 
 export default function HeadlessCompleteDemo() {
   return (
-    <CopilotKit runtimeUrl="/api/copilotkit" /* HARNESS: the page shows no runtime for this demo; showcase used its MCP Apps route */ agent={AGENT_ID}>
+    <CopilotKit runtimeUrl="/api/copilotkit" /* CHANGED: doc "/api/copilotkit-mcp-apps"; the Headless UI page shows no runtime route for this demo, so it runs on the guide pages' runtime */ agent={AGENT_ID}>
       <HeadlessCompleteRoot />
     </CopilotKit>
   );

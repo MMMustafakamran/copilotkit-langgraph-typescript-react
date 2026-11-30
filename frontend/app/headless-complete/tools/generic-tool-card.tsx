@@ -1,3 +1,4 @@
+// ADDED: imported by hooks/use-tool-renderers.tsx; not on the Headless UI page's Code tab. Showcase file, unchanged.
 "use client";
 
 /**

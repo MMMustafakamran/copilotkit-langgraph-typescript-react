@@ -1,3 +1,4 @@
+// ADDED: imported by chat.tsx; never shown on the Headless UI page. Showcase file, unchanged.
 "use client";
 
 /** Three pulsing dots in an assistant-styled bubble while the agent thinks. */

@@ -1,7 +1,7 @@
 "use client";
 // Doc: generative-ui/components/state-and-actions. The page shows `shopUI` in two separate
 // createGenerativeUI blocks (one with `state` + `bind`, one with `functions` + `events`) and the
-// ProductCard in a third. HARNESS: merged into one catalog so one card shows inCart and runs addToCart.
+// ProductCard in a third. CHANGED: merged into one catalog so one card shows inCart and runs addToCart.
 import { useState } from "react";
 import { z } from "zod";
 import { createGenerativeUI, type GenerativeUIComponentProps } from "@copilotkit/react-core/v2/generative-ui";
@@ -10,13 +10,13 @@ const cartSchema = z.object({
   items: z.array(z.object({ productId: z.string(), quantity: z.number() })),
 });
 
-// Doc ProductCard ("In the component, the event is a typed prop"), verbatim + HARNESS inCart line.
+// Doc ProductCard ("In the component, the event is a typed prop"), verbatim + an ADDED inCart line.
 function ProductCard({ productId, name, onAddToCart, inCart }: GenerativeUIComponentProps<typeof shopUI, "ProductCard">) {
   const [error, setError] = useState<string>();
   return (
     <article>
       <h4>{name}</h4>
-      <p>In cart: {inCart}</p>{/* HARNESS */}
+      <p>In cart: {inCart}</p>{/* ADDED: */}
       <button
         onClick={async () => {
           const result = await onAddToCart?.({ productId });

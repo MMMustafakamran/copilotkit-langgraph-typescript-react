@@ -1,4 +1,4 @@
-"use client"; // HARNESS: the doc snippet has no directive; useThreads is a hook, so a client file is needed to render it at all.
+"use client"; // ADDED: the doc snippet has no directive; useThreads is a hook, so a client file is needed to render it at all.
 import { useThreads } from "@copilotkit/react-core/v2"; // [!code highlight]
 
 function ThreadSidebar({
@@ -35,4 +35,4 @@ function ThreadSidebar({
   );
 }
 
-export { ThreadSidebar }; // HARNESS: the doc never exports ThreadSidebar, but App.tsx uses it.
+export { ThreadSidebar }; // ADDED: the doc never exports ThreadSidebar, but App.tsx uses it.

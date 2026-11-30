@@ -1,4 +1,4 @@
-// @region[visualization-design-skill]
+// ADDED: the demo imports this file, but no Code tab or snippet on the page shows it (taken from the showcase demo the Code tab is built from).
 // Replaces the default shadcn-flavoured design skill with guidance tuned
 // for intricate, educational, self-running visualisations. Injected as
 // agent context for the `generateSandboxedUi` tool (see CopilotKitProvider
@@ -55,4 +55,3 @@ Output contract (in order):
 Accessibility:
 - Text contrast >= 4.5:1 against its background.
 - Do not rely on colour alone to distinguish series — pair colour with shape, dash pattern, or a label.`;
-// @endregion[visualization-design-skill]

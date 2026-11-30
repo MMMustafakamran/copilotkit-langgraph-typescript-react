@@ -1,3 +1,4 @@
+// ADDED: imported by chat.tsx; never shown on the Headless UI page. Showcase file, unchanged.
 "use client";
 
 /** First-load pane: heading, sparkles icon, and three sample prompt chips. */

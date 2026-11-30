@@ -1,3 +1,4 @@
+// ADDED: imported by page.tsx (DemoLayout: config card + chat); not on the Agent Config Code tab. Showcase file, unchanged.
 "use client";
 
 import React from "react";

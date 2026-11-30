@@ -1,4 +1,4 @@
-"use client"; // HARNESS: client component (the doc's block has no directive; hooks need one in Next.js)
+"use client"; // ADDED: client component (the doc's block has no directive; hooks need one in Next.js)
 
 // Doc: agent-config, block "frontend/src/app/page.tsx — UI publishes the typed config", verbatim below.
 import { useAgentContext } from "@copilotkit/react-core/v2";
@@ -17,4 +17,4 @@ function ConfigContextRelay({ config }: { config: AgentConfig }) {
   return null;
 }
 
-export { ConfigContextRelay }; // HARNESS: the doc never exports it; page.tsx mounts it.
+export { ConfigContextRelay }; // ADDED: the doc never exports it; page.tsx (Code tab) imports it from ./config-context-relay.

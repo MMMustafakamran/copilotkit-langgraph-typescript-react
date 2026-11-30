@@ -1,6 +1,6 @@
 /**
  * Page id -> action. Pages not listed run the standard prompt-and-reply take.
- * OpenAI Agents (Python) + React. Only working pages are filmed; a take that fails is not delivered.
+ * LangGraph (TypeScript) + React. Only working pages are filmed; a take that fails is not delivered.
  */
 import { type ActionContext, type PageActionHandler, type PageRecordConfig } from '../core/types';
 import { runStandardAction } from '../core/actions';
@@ -16,22 +16,26 @@ import {
   runKeyboardSendAction,
   runOpenGenUiAction,
   runPromptOrError,
+  runHeadlessInterruptAction,
+  runPickSlotAction,
   runRenderingInAppAction,
   runThreadsDrawerAction,
   runVoiceMicAction,
   SCRIPTED,
-} from './openai-agents.actions';
+} from './pages.actions';
 
 /** Keys are page ids from `config/pages.config.ts`. Doctor flags any orphans. */
 export const ACTION_MAP: Record<string, PageActionHandler> = {
   voice: runVoiceMicAction, // spoken through the fake mic (fakeMicWav)
   // generative UI pages
-  'components-state-actions': runGenuiAction, // #3
-  // ✅: answers with a surface only (no assistant text), so the keyboard take's surface-as-reply check.
+  'components-state-actions': runGenuiAction,
+  // Answers with a surface only (no assistant text), so the keyboard take's surface-as-reply check.
   components: runKeyboardSendAction,
-  a2ui: runA2uiDynamicAction, // #4
-  'a2ui-dynamic': runA2uiDynamicAction, // #5
-  'rendering-in-app': runRenderingInAppAction, // harness route with agent="openai_agent"
+  a2ui: runA2uiDynamicAction,
+  'a2ui-dynamic': runA2uiDynamicAction,
+  'rendering-in-app': runRenderingInAppAction, // the doc's page, then the CHANGED copy (agent="sample_agent") and its "Try it"
+  'use-interrupt': runPickSlotAction, // pick a slot in the in-chat interrupt card
+  'headless-interrupts': runHeadlessInterruptAction,
   'headless-threads': runHeadlessThreadsAction,
   'a2ui-fixed': runPromptOrError,
   hashbrown: runKeyboardSendAction,
@@ -47,6 +51,7 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'components-markdown-mode': runKeyboardSendAction,
   'components-transports': runKeyboardSendAction,
   'open-generative-ui': runOpenGenUiAction,
+  'open-generative-ui-advanced': runOpenGenUiAction,
   'programmatic-control': runAgentTriggerAction,
   'state-streaming': runDocumentStreamAction,
   'state-rendering': runDocumentStreamAction,

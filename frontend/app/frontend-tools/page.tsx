@@ -32,7 +32,6 @@ function Chat() {
   });
   // @endregion[frontend-tool-registration]
 
-  // HARNESS: from here to the end the page shows nothing (it stops after the tool); mounted as the showcase does.
   useFrontendToolsSuggestions();
 
   return (

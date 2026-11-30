@@ -13,7 +13,6 @@
  * Reference: https://docs.copilotkit.ai/generative-ui/open-generative-ui
  */
 
-// @region[sandbox-function-registration]
 import React from "react";
 import {
   CopilotKit,
@@ -39,7 +38,6 @@ export default function OpenGenUiAdvancedDemo() {
         </div>
       </div>
     </CopilotKit>
-    // @endregion[sandbox-function-registration]
   );
 }
 

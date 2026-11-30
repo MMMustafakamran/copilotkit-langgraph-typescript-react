@@ -1,5 +1,5 @@
+// ADDED: the demo imports this file, but no Code tab or snippet on the page shows it (taken from the showcase demo the Code tab is built from).
 "use client";
-// HARNESS: helper the Tool Call Rendering page imports but never shows; copied from the showcase (reference/showcase). FINDINGS.md #6.
 
 import { useConfigureSuggestions } from "@copilotkit/react-core/v2";
 

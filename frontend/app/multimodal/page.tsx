@@ -1,18 +1,21 @@
-"use client"; // HARNESS: Next route needs a client component
-// Doc: https://docs.copilotkit.ai/openai-agents-python/multimodal-attachments ("Quick start"), verbatim
-// inside the HARNESS page wrapper. The page assumes "a working CopilotChat" and never registers
-// "my-agent"; the harness registers it (frontend/harness/agents-a.ts, quickstart agent).
-import { CopilotChat } from "@copilotkit/react-core/v2";
+"use client"; // ADDED: Next route needs a client component
+// Doc: multimodal-attachments ("Quick start"), verbatim inside the page wrapper. The page assumes
+// "a working CopilotChat" and never registers "my-agent".
+import { CopilotKit, CopilotChat } from "@copilotkit/react-core/v2";
 
 export default function Page() {
   return (
-    <div style={{ height: "100vh" }}>
-      {/* --- Doc --- */}
-<CopilotChat
-  agentId="my-agent"
-  attachments={{ enabled: true }} // [!code highlight]
-/>
-      {/* --- end doc --- */}
-    </div>
+    // ADDED: provider for the guide pages' runtime, where "my-agent" is registered
+    // (frontend/harness/agents-a.ts, the starter agent on the group A server).
+    <CopilotKit runtimeUrl="/api/copilotkit">
+      <div style={{ height: "100vh" }}>
+        {/* --- Doc --- */}
+        <CopilotChat
+          agentId="my-agent"
+          attachments={{ enabled: true }}
+        />
+        {/* --- end doc --- */}
+      </div>
+    </CopilotKit>
   );
 }
