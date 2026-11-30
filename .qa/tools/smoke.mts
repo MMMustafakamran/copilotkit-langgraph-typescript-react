@@ -73,7 +73,12 @@ async function readOverlay(page: any): Promise<string | null> {
     for (const portal of Array.from(document.querySelectorAll('nextjs-portal'))) {
       const root = (portal as any).shadowRoot as ShadowRoot | null;
       if (!root) continue;
-      const dialog = root.querySelector('[data-nextjs-dialog], [data-nextjs-dialog-overlay], [data-nextjs-error-overlay]');
+      // Next 14/15 use [data-nextjs-dialog]; later versions rename the parts but keep the prefix.
+      const dialog = Array.from(root.querySelectorAll('*')).find((el) => {
+        if (!el.getAttributeNames().some((n) => /^data-nextjs-(dialog|error-overlay|container-errors)/.test(n))) return false;
+        const b = el.getBoundingClientRect();
+        return b.width > 200 && b.height > 100;
+      }) as HTMLElement | undefined;
       let text = (dialog as HTMLElement | null)?.innerText || '';
       if (!text) {
         // visible text only: the shadow root's <style> blocks hold class names, not messages
@@ -83,8 +88,9 @@ async function readOverlay(page: any): Promise<string | null> {
           if (tag !== 'STYLE' && tag !== 'SCRIPT') text += ' ' + n.textContent;
         }
       }
-      const m = /(Unhandled Runtime Error|Failed to compile|Module not found|Build Error|Runtime Error|Server Error|Recoverable Error)/i.exec(text);
-      if (dialog || m) return `next.js overlay: ${clip(m ? text.slice(Math.max(0, m.index), m.index + 300) : text)}`;
+      const m = /(Unhandled Runtime Error|Failed to compile|Module not found|Build Error|Runtime Error|Server Error|Recoverable Error|Call Stack)/i.exec(text);
+      if (dialog) return `next.js overlay: ${clip(text)}`;
+      if (m) return `next.js overlay: ${clip(text.slice(m.index, m.index + 300))}`;
     }
     // Vite (Vue, Angular's dev server): <vite-error-overlay>, message in its shadow root.
     const vite = document.querySelector('vite-error-overlay') as any;
@@ -170,7 +176,7 @@ function writeSummary(results: any[]): void {
     `# smoke ${at}`, '',
     `${results.length} page(s): ${Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(', ') || 'none'}`, '',
     '| page | result | HTTP | secs | first problem |', '|---|---|---|---|---|',
-    ...results.map((r) => `| ${r.id} | ${r.result} | ${r.http ?? '-'} | ${r.secs} | ${cell(r.problems[0])} |`),
+    ...results.map((r) => `| ${r.id} | ${r.result} | ${r.http ?? '-'} | ${r.secs} | ${cell(r.problems[0])}${r.problems.length > 1 ? ` (+${r.problems.length - 1} more)` : ''} |`),
   ];
   writeFileSync(join(outRoot, 'summary.md'), md.join('\n') + '\n');
 }
