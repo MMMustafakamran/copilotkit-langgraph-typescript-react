@@ -64,53 +64,60 @@ const isOwn = (url: string) => {
 };
 const NOISE = /favicon|analytics|posthog|segment|sentry|__nextjs_original-stack-frame|hot-update|webpack-hmr|_next\/static\/development/i;
 
-/** Reads framework error overlays and crash pages from the DOM (shadow roots included). */
+/**
+ * Reads framework error overlays and crash pages from the DOM (shadow roots included).
+ * Plain JS in a string: tsx compiles a function argument with esbuild's name helpers
+ * (`__name(...)`), which do not exist in the page and make the evaluate throw.
+ */
+const OVERLAY_JS = String.raw`(() => {
+  var clip = function (s) { return String(s || '').replace(/\s+/g, ' ').trim().slice(0, 300); };
+  var visibleText = function (root) {
+    var out = '', w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      var tag = n.parentElement && n.parentElement.tagName;
+      if (tag !== 'STYLE' && tag !== 'SCRIPT') out += ' ' + n.textContent;
+    }
+    return out;
+  };
+  // Next.js: the dev overlay lives in <nextjs-portal>'s shadow root. The "N Issues" pill is there
+  // on every page; only an open error dialog (or build-error text) counts.
+  var portals = document.querySelectorAll('nextjs-portal');
+  for (var i = 0; i < portals.length; i++) {
+    var root = portals[i].shadowRoot;
+    if (!root) continue;
+    var dialog = null, all = root.querySelectorAll('*');
+    for (var j = 0; j < all.length && !dialog; j++) {
+      var el = all[j];
+      var named = el.getAttribute('role') === 'dialog' || el.getAttributeNames().some(function (a) { return /^data-nextjs-(dialog|error-overlay|container-errors)/.test(a); });
+      if (!named) continue;
+      var b = el.getBoundingClientRect();
+      if (b.width > 200 && b.height > 100) dialog = el;
+    }
+    if (dialog) return 'next.js overlay: ' + clip(dialog.innerText || visibleText(dialog));
+    var text = visibleText(root);
+    var m = /(Unhandled Runtime Error|Failed to compile|Module not found|Build Error|Runtime Error|Server Error|Recoverable Error|Call Stack)/i.exec(text);
+    if (m) return 'next.js overlay: ' + clip(text.slice(m.index, m.index + 300));
+  }
+  // Vite (Vue, Angular's dev server): <vite-error-overlay>, message in its shadow root.
+  var vite = document.querySelector('vite-error-overlay');
+  if (vite) {
+    var vr = vite.shadowRoot, msg = vr && vr.querySelector('.message');
+    return 'vite overlay: ' + clip((msg && msg.innerText) || (vr ? visibleText(vr) : ''));
+  }
+  // webpack-dev-server overlay (older Angular / Vue CLI).
+  var wds = document.querySelector('#webpack-dev-server-client-overlay, #webpack-dev-server-client-overlay-div');
+  if (wds) {
+    var t = '';
+    try { t = (wds.contentDocument && wds.contentDocument.body.innerText) || wds.innerText || ''; } catch (e) {}
+    return 'webpack overlay: ' + clip(t);
+  }
+  var body = (document.body && document.body.innerText) || '';
+  var crash = /(Application error: a client-side exception has occurred[^\n]*|Internal Server Error|Cannot GET [^\n]*|Unhandled Runtime Error|Failed to compile|Module not found[^\n]*|This page could not be found)/i.exec(body);
+  return crash ? 'on page: ' + clip(crash[0]) : null;
+})()`;
+
 async function readOverlay(page: any): Promise<string | null> {
-  return page.evaluate(() => {
-    const clip = (s: string) => s.replace(/\s+/g, ' ').trim().slice(0, 300);
-    // Next.js: the dev overlay lives in <nextjs-portal>'s shadow root. The "N Issues" pill is
-    // there on every page; only an open error dialog or build-error text counts.
-    for (const portal of Array.from(document.querySelectorAll('nextjs-portal'))) {
-      const root = (portal as any).shadowRoot as ShadowRoot | null;
-      if (!root) continue;
-      // Next 14/15 use [data-nextjs-dialog]; later versions rename the parts but keep the prefix.
-      const dialog = Array.from(root.querySelectorAll('*')).find((el) => {
-        if (!el.getAttributeNames().some((n) => /^data-nextjs-(dialog|error-overlay|container-errors)/.test(n))) return false;
-        const b = el.getBoundingClientRect();
-        return b.width > 200 && b.height > 100;
-      }) as HTMLElement | undefined;
-      let text = (dialog as HTMLElement | null)?.innerText || '';
-      if (!text) {
-        // visible text only: the shadow root's <style> blocks hold class names, not messages
-        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-        for (let n = w.nextNode(); n; n = w.nextNode()) {
-          const tag = n.parentElement?.tagName;
-          if (tag !== 'STYLE' && tag !== 'SCRIPT') text += ' ' + n.textContent;
-        }
-      }
-      const m = /(Unhandled Runtime Error|Failed to compile|Module not found|Build Error|Runtime Error|Server Error|Recoverable Error|Call Stack)/i.exec(text);
-      if (dialog) return `next.js overlay: ${clip(text)}`;
-      if (m) return `next.js overlay: ${clip(text.slice(m.index, m.index + 300))}`;
-    }
-    // Vite (Vue, Angular's dev server): <vite-error-overlay>, message in its shadow root.
-    const vite = document.querySelector('vite-error-overlay') as any;
-    if (vite) {
-      const root = vite.shadowRoot as ShadowRoot | null;
-      const msg = (root?.querySelector('.message') as HTMLElement | null)?.innerText || root?.textContent || '';
-      return `vite overlay: ${clip(msg)}`;
-    }
-    // webpack-dev-server overlay (older Angular / Vue CLI).
-    const wds = document.querySelector('#webpack-dev-server-client-overlay, #webpack-dev-server-client-overlay-div') as HTMLIFrameElement | null;
-    if (wds) {
-      let t = '';
-      try { t = (wds as any).contentDocument?.body?.innerText || (wds as HTMLElement).innerText || ''; } catch {}
-      return `webpack overlay: ${clip(t)}`;
-    }
-    const body = document.body?.innerText || '';
-    const crash = /(Application error: a client-side exception has occurred[^\n]*|Internal Server Error|Cannot GET [^\n]*|Unhandled Runtime Error|Failed to compile|Module not found[^\n]*|This page could not be found)/i.exec(body);
-    if (crash) return `on page: ${clip(crash[0])}`;
-    return null;
-  }).catch(() => null);
+  return page.evaluate(OVERLAY_JS).catch((e: any) => `overlay check failed: ${String(e?.message ?? e).slice(0, 120)}`);
 }
 
 async function smokeOne(browser: any, p: any): Promise<any> {
@@ -149,6 +156,8 @@ async function smokeOne(browser: any, p: any): Promise<any> {
     r.problems.push(`navigation: ${String(e?.message ?? e).split('\n')[0].slice(0, 200)}`);
   }
   r.overlay = await readOverlay(page);
+  let overlayNote = '';
+  if (r.overlay?.startsWith('overlay check failed')) { overlayNote = r.overlay; r.overlay = null; }
   const bodyText: string = await page.locator('body').innerText({ timeout: 5000 }).catch(() => '');
   await page.screenshot({ path: join(dir, 'page.png') }).catch(() => {});
   await ctx.close().catch(() => {});
@@ -160,6 +169,7 @@ async function smokeOne(browser: any, p: any): Promise<any> {
   r.problems.push(...r.pageErrors.map((e: string) => `pageerror: ${e}`));
   const hard = r.problems.length > 0;
   if (!bodyText.trim() && !hard) r.problems.push('page is blank (no text in body)');
+  if (overlayNote) r.problems.push(overlayNote);
   r.problems.push(...r.failedRequests.map((f: string) => `request: ${f}`));
   r.problems.push(...r.consoleErrors.map((c: string) => `console: ${c}`));
   r.result = hard ? 'error' : 'loaded';
