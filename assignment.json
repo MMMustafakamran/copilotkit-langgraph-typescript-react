@@ -1,0 +1,326 @@
+{
+ "framework": "LangGraph (TypeScript)",
+ "ui": "react",
+ "repo": "copilotkit-langgraph-typescript-react",
+ "docBase": "https://docs.copilotkit.ai/langgraph-typescript/",
+ "pages": [
+  {
+   "id": "quickstart",
+   "docPath": "quickstart",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "prebuilt-components-chat",
+   "docPath": "prebuilt-components/chat",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "prebuilt-components-sidebar",
+   "docPath": "prebuilt-components/sidebar",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "prebuilt-components-popup",
+   "docPath": "prebuilt-components/popup",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "prebuilt-components-chat-controls",
+   "docPath": "prebuilt-components/chat-controls",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "prebuilt-components-copilot-threads-drawer",
+   "docPath": "prebuilt-components/copilot-threads-drawer",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "headless-threads",
+   "docPath": "headless-threads",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "custom-look-and-feel-css",
+   "docPath": "custom-look-and-feel/css",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "custom-look-and-feel-markdown",
+   "docPath": "custom-look-and-feel/markdown",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "custom-look-and-feel-slots",
+   "docPath": "custom-look-and-feel/slots",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "custom-look-and-feel-headless-ui",
+   "docPath": "custom-look-and-feel/headless-ui",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "generative-ui-reasoning",
+   "docPath": "generative-ui/reasoning",
+   "reachable": "sidebar",
+   "status": "❌"
+  },
+  {
+   "id": "custom-look-and-feel-reasoning-messages",
+   "docPath": "custom-look-and-feel/reasoning-messages",
+   "reachable": "sidebar",
+   "status": "⚠️"
+  },
+  {
+   "id": "multimodal-attachments",
+   "docPath": "multimodal-attachments",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "voice",
+   "docPath": "voice",
+   "reachable": "sidebar",
+   "status": "❌"
+  },
+  {
+   "id": "frontend-tools",
+   "docPath": "frontend-tools",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "generative-ui-tool-based",
+   "docPath": "generative-ui/tool-based",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "generative-ui-tool-rendering",
+   "docPath": "generative-ui/tool-rendering",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "generative-ui-state-rendering",
+   "docPath": "generative-ui/state-rendering",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "generative-ui-components",
+   "docPath": "generative-ui/components",
+   "reachable": "sidebar",
+   "status": "❌"
+  },
+  {
+   "id": "generative-ui-components-surfaces",
+   "docPath": "generative-ui/components/surfaces",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "generative-ui-components-catalogs",
+   "docPath": "generative-ui/components/catalogs",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "generative-ui-components-standard-catalog",
+   "docPath": "generative-ui/components/standard-catalog",
+   "reachable": "sidebar",
+   "status": "⚠️"
+  },
+  {
+   "id": "generative-ui-components-state-and-actions",
+   "docPath": "generative-ui/components/state-and-actions",
+   "reachable": "sidebar",
+   "status": "❌"
+  },
+  {
+   "id": "generative-ui-components-theming",
+   "docPath": "generative-ui/components/theming",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "generative-ui-components-transports",
+   "docPath": "generative-ui/components/transports",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "generative-ui-components-markdown-mode",
+   "docPath": "generative-ui/components/markdown-mode",
+   "reachable": "sidebar",
+   "status": "❌"
+  },
+  {
+   "id": "generative-ui-components-from-a2ui",
+   "docPath": "generative-ui/components/from-a2ui",
+   "reachable": "sidebar",
+   "status": "❌"
+  },
+  {
+   "id": "generative-ui-a2ui",
+   "docPath": "generative-ui/a2ui",
+   "reachable": "sidebar",
+   "status": "⚠️"
+  },
+  {
+   "id": "generative-ui-a2ui-dynamic-schema",
+   "docPath": "generative-ui/a2ui/dynamic-schema",
+   "reachable": "sidebar",
+   "status": "❌"
+  },
+  {
+   "id": "generative-ui-a2ui-fixed-schema",
+   "docPath": "generative-ui/a2ui/fixed-schema",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "generative-ui-json-render",
+   "docPath": "generative-ui/json-render",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "generative-ui-hashbrown",
+   "docPath": "generative-ui/hashbrown",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "generative-ui-open-generative-ui",
+   "docPath": "generative-ui/open-generative-ui",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "generative-ui-mcp-apps",
+   "docPath": "generative-ui/mcp-apps",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "shared-state",
+   "docPath": "shared-state",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "shared-state-rendering-in-app",
+   "docPath": "shared-state/rendering-in-app",
+   "reachable": "sidebar",
+   "status": "❌"
+  },
+  {
+   "id": "shared-state-streaming",
+   "docPath": "shared-state/streaming",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "shared-state-agent-readonly",
+   "docPath": "shared-state/agent-readonly",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "human-in-the-loop",
+   "docPath": "human-in-the-loop",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "human-in-the-loop-useinterrupt",
+   "docPath": "human-in-the-loop/useInterrupt",
+   "reachable": "sidebar",
+   "status": "N/A"
+  },
+  {
+   "id": "human-in-the-loop-headless",
+   "docPath": "human-in-the-loop/headless",
+   "reachable": "sidebar",
+   "status": "N/A"
+  },
+  {
+   "id": "human-in-the-loop-governed-actions",
+   "docPath": "human-in-the-loop/governed-actions",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "webmcp",
+   "docPath": "webmcp",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "agent-app-context",
+   "docPath": "agent-app-context",
+   "reachable": "sidebar",
+   "status": "–"
+  },
+  {
+   "id": "agent-app-context-impl-graph",
+   "docPath": "agent-app-context?impl=graph",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "agent-app-context-impl-prebuilt",
+   "docPath": "agent-app-context?impl=prebuilt",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "agent-config",
+   "docPath": "agent-config",
+   "reachable": "in-content",
+   "status": "✅"
+  },
+  {
+   "id": "configurable",
+   "docPath": "configurable",
+   "reachable": "sidebar",
+   "status": "❌"
+  },
+  {
+   "id": "subgraphs",
+   "docPath": "subgraphs",
+   "reachable": "sidebar",
+   "status": "N/A"
+  },
+  {
+   "id": "guardrails",
+   "docPath": "guardrails",
+   "reachable": "sidebar",
+   "status": "python-only"
+  },
+  {
+   "id": "multi-agent-subagents",
+   "docPath": "multi-agent/subagents",
+   "reachable": "sidebar",
+   "status": "✅"
+  },
+  {
+   "id": "inspector",
+   "docPath": "inspector",
+   "reachable": "sidebar",
+   "status": "✅"
+  }
+ ]
+}
