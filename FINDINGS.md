@@ -67,7 +67,7 @@ Probe evidence: CI probe run 46434509692 (2026-11-30), two runs per failing page
 - **#14** A2UI: the "How it works" snippet is Python on a TypeScript page.
 - **#15** Governed Action Approval UI: the `useInterrupt` path's agent is given in Python only.
 - **#16** Readables (custom graph): `RunnableConfig` is used but never imported, and no graph is built around `chat_node`.
-- **#17** WebMCP: `searchOrders` is never defined.
+- **#17** WebMCP: `searchOrders` is never defined. Since 2026-12-04 the "Keep one tool private" snippet (`DeleteOrder.tsx`) also calls an undefined `deleteOrder` and has no `"use client"`, and the `defaultWebMCPTools` `layout.tsx` snippet has no import.
 - **#18** MCP Apps: `https://mcp.excalidraw.com` answers 308 (redirect to `/mcp`).
 - **#19** Many Code tabs import helper files they never show (`suggestions.ts`, `chat.tsx`, `slot-marker`, `background.tsx`, `demo-layout.tsx`, `./openai-headers`); each is added in the harness (`ADDED:`).
 - **#27** Guardrails & DLP: every code block is Python (`agent.py`, `guardrails.py`) on the LangGraph TypeScript page.
