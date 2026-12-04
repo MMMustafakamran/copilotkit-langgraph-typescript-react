@@ -2,7 +2,7 @@
 
 Open doc defects for https://docs.copilotkit.ai/langgraph-typescript (React pages), found by following each page verbatim in this harness.
 
-Stack: `@copilotkit/react-core` 1.90.0, `@copilotkit/runtime` 1.90.0, `@ag-ui/client` 1.0.5 (the doc pins 1.0.2), Next.js 16.4.5, React 19.3.0 · `@langchain/langgraph` 1.7.5, `@langchain/core` 1.5.1, `@langchain/openai` 1.8.5, `@copilotkit/sdk-js` 1.90.2, `@ag-ui/langgraph` 0.0.47, `@langchain/langgraph-cli` 1.8.1 · Node 26.7.0, npm 12 · Microsoft Windows 11 Pro · docs snapshot 2026-11-30. CI installs npm `latest` CopilotKit / AG-UI each run (`VERSIONS.md`).
+Stack: `@copilotkit/react-core` 1.91.0, `@copilotkit/runtime` 1.91.0, `@ag-ui/client` 1.0.5 (the doc pins 1.0.2), Next.js 16.4.5, React 19.3.0 · `@langchain/langgraph` 1.7.7, `@langchain/core` 1.5.2, `@langchain/openai` 1.8.6, `@copilotkit/sdk-js` 1.91.0, `@ag-ui/langgraph` 0.0.47, `@langchain/langgraph-cli` 1.9.0 · Node 26.7.0, npm 12 · Microsoft Windows 11 Pro · docs snapshot 2026-12-04. CI installs npm `latest` CopilotKit / AG-UI each run (`VERSIONS.md`).
 
 ## Dev blockers
 
@@ -32,12 +32,6 @@ Probe evidence: CI probe run 46434509692 (2026-11-30), two runs per failing page
 **#23** Following the Code tab's LangGraph TS agent (`a2ui-dynamic.ts`, `generate_a2ui`), the surface never renders (*unconfirmed*, 2/2 CI runs).
 - **Doc:** "The A2UI middleware intercepts the stream and renders cards progressively as data items arrive."
 - **Error:** `A2UI render error: Cannot read properties of undefined (reading 'map')` / `Unable to display this surface: …`.
-
-### [Adopt from A2UI](https://docs.copilotkit.ai/langgraph-typescript/generative-ui/components/from-a2ui)
-
-**#24** No LangGraph TypeScript agent is given, and on a stand-in agent the `Airport` / `Arrow` card never renders (*unconfirmed*, 2/2 CI runs).
-- **Doc:** "Your agent integration must also emit native 1.0 `a2ui_operations` through the `a2ui-surface` activity." The page never shows such an agent for LangGraph TypeScript.
-- **Result:** empty assistant reply, no surface.
 
 ### [State and actions](https://docs.copilotkit.ai/langgraph-typescript/generative-ui/components/state-and-actions)
 
@@ -70,6 +64,7 @@ Probe evidence: CI probe run 46434509692 (2026-11-30), two runs per failing page
 - **#17** WebMCP: `searchOrders` is never defined. Since 2026-12-04 the "Keep one tool private" snippet (`DeleteOrder.tsx`) also calls an undefined `deleteOrder` and has no `"use client"`, and the `defaultWebMCPTools` `layout.tsx` snippet has no import.
 - **#18** MCP Apps: `https://mcp.excalidraw.com` answers 308 (redirect to `/mcp`).
 - **#19** Many Code tabs import helper files they never show (`suggestions.ts`, `chat.tsx`, `slot-marker`, `background.tsx`, `demo-layout.tsx`, `./openai-headers`); each is added in the harness (`ADDED:`).
+- **#24** Adopt from A2UI: no LangGraph TypeScript agent is given (the harness runs a stand-in agent). Was a blocker (card never rendered); since 2026-12-04 (CopilotKit 1.91.0) the `Airport` / `Arrow` card renders, probe passed twice (CI runs 47270751702, 47275955842).
 - **#27** Guardrails & DLP: every code block is Python (`agent.py`, `guardrails.py`) on the LangGraph TypeScript page.
 - **#20** `CopilotKitProvider` reads `Date.now()` during render; with `cacheComponents` on, Next.js dev shows an "N Issues" badge on every page (badge hidden in the harness).
 

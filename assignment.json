@@ -3,7 +3,19 @@
  "ui": "react",
  "repo": "copilotkit-langgraph-typescript-react",
  "docBase": "https://docs.copilotkit.ai/langgraph-typescript/",
- "versions": {},
+ "versions": {
+  "@copilotkit/react-core": "1.91.0",
+  "@copilotkit/runtime": "1.91.0",
+  "@ag-ui/client": "1.0.5",
+  "next": "16.4.5",
+  "react": "19.3.0",
+  "@langchain/langgraph": "1.7.7",
+  "@langchain/core": "1.5.2",
+  "@langchain/openai": "1.8.6",
+  "@copilotkit/sdk-js": "1.91.0",
+  "@ag-ui/langgraph": "0.0.47",
+  "@langchain/langgraph-cli": "1.9.0"
+ },
  "testedContext": {
   "os": "Microsoft Windows 11 Pro",
   "packageManager": "npm 11 (Node 26.7.0)"
@@ -620,12 +632,12 @@
    "child": true,
    "docPath": "generative-ui/components/from-a2ui",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     24
    ],
    "notes": [
-    "Issue: no LangGraph TS agent is given; on a stand-in agent the Airport / Arrow card never renders."
+    "Now working since 2026-12-04 (CopilotKit 1.91.0): probe passed twice (CI runs 47270751702, 47275955842). Minor: no LangGraph TS agent is given; the harness runs a stand-in agent."
    ],
    "links": [],
    "probed": false
