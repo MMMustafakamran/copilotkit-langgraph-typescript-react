@@ -639,7 +639,12 @@
    "notes": [
     "Now working since 2026-12-04 (CopilotKit 1.91.0): probe passed twice (CI runs 47270751702, 47275955842). Minor: no LangGraph TS agent is given; the harness runs a stand-in agent."
    ],
-   "links": [],
+   "links": [
+    {
+     "clip": "LGT-react-33-ComponentsFromA2UI",
+     "loom": null
+    }
+   ],
    "probed": false
   },
   {
